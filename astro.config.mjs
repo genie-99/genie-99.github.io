@@ -6,7 +6,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://genie-99.github.io',
+	site: 'https://stillgrow.ing',
 	integrations: [mdx(), sitemap()],
 	// Fonts are downloaded at build time and self-hosted.
 	fonts: [

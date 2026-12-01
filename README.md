@@ -1,6 +1,6 @@
-# genie-99.github.io
+# stillgrow.ing
 
-Source for my personal site and dev blog: **https://genie-99.github.io**
+Source for my personal site and dev blog: **https://stillgrow.ing**
 
 Blog posts, short TIL (Today I Learned) notes, and projects, written in English as part of learning in public.
 

@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Personal site and dev blog of Sangjin Lee. Astro, deployed to GitHub Pages
-at https://genie-99.github.io.
+at https://stillgrow.ing (repo: genie-99/genie-99.github.io).
 
 ## Why this repo exists
 
@@ -77,7 +77,11 @@ Clean, with one soft pastel accent ("sky", taken from the avatar background).
 
 ## Fixed (ask before changing)
 
-- `site: "https://genie-99.github.io"`, no `base` (repo name is `genie-99.github.io`).
+- `site: "https://stillgrow.ing"`, no `base`.
+- Custom domain `stillgrow.ing`: registered at Dynadot (paid through 2031-12-01), DNS at Dynadot
+  (A records → GitHub Pages IPs `185.199.108-111.153`, `www` CNAME → `genie-99.github.io`).
+  The domain is set in the repo's Pages settings; no `CNAME` file is needed with Actions deploys.
+  `genie-99.github.io` redirects to it.
 - Deploy only through `.github/workflows/deploy.yml` on push to `main`.
 - Collection schema change: update `templates/`, the pages that render it,
   and `scripts/post.mjs` together.
