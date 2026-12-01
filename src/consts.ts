@@ -6,10 +6,9 @@ export const SITE_DESCRIPTION =
 
 export const AUTHOR = {
 	name: 'Sangjin Lee',
-	// Shown on the home page. Replace with your own words.
+	// Shown on the home page. Each item is one paragraph. Source: drafts/intro.md.
 	intro: [
-		'Student developer working toward a global, remote-first team.',
-		'I build AI/LLM apps, backend, and full-stack projects, and write down what I learn.',
+		"Hi there! I want to become a software engineer! I studied bio-engineering. I'm interested in software development, especially for the web, and in AI-native development with ai agents. I write about Learning English, Java, AI, AI Agent, AGENTIC ENGINEERING and more. Welcome!",
 	],
 	github: 'https://github.com/genie-99',
 };
