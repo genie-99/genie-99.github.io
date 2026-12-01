@@ -21,8 +21,9 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link
 	rel="alternate"
@@ -32,7 +33,9 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 />
 <meta name="generator" content={Astro.generator} />
 
-<Font cssVariable="--font-atkinson" preload />
+<Font cssVariable="--font-sans" preload />
+<Font cssVariable="--font-serif" preload />
+<Font cssVariable="--font-mono" />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
@@ -50,3 +53,24 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 
 <!-- Twitter -->
 <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+
+{
+	import.meta.env.DEV && (
+		<script is:inline>
+			// Dev only: preview a theme with ?scheme=dark (or light),
+			// and keep it when clicking internal links.
+			(() => {
+				const scheme = new URLSearchParams(location.search).get('scheme');
+				if (!scheme) return;
+				document.documentElement.dataset.scheme = scheme;
+				document.addEventListener('click', (event) => {
+					const link = event.target.closest('a[href^="/"]');
+					if (!link) return;
+					const url = new URL(link.href);
+					url.searchParams.set('scheme', scheme);
+					link.href = url.pathname + url.search;
+				});
+			})();
+		</script>
+	)
+}

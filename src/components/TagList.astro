@@ -10,7 +10,7 @@ const { tags = [] } = Astro.props;
 	tags.length > 0 && (
 		<ul class="tags">
 			{tags.map((tag) => (
-				<li>#{tag}</li>
+				<li>{tag}</li>
 			))}
 		</ul>
 	)
@@ -19,11 +19,17 @@ const { tags = [] } = Astro.props;
 	.tags {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.25em 0.75em;
-		margin: 0.25em 0 0 0;
+		gap: 0.4em;
+		margin: 0.5em 0 0;
 		padding: 0;
 		list-style: none;
-		font-size: 0.8em;
-		color: rgb(var(--gray));
+	}
+	.tags li {
+		padding: 0.15em 0.65em;
+		font-size: 0.72em;
+		line-height: 1.5;
+		border-radius: 999px;
+		background: var(--accent-soft);
+		color: var(--accent);
 	}
 </style>

@@ -5,7 +5,7 @@ import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
 import TagList from '../../components/TagList.astro';
-import { byNewest } from '../../consts';
+import { byNewest } from '../../utils';
 
 // TILs are short, so the list shows each one in full.
 const tils = await Promise.all(
@@ -23,26 +23,20 @@ const tils = await Promise.all(
 		<style>
 			article {
 				padding: 1.5em 0;
-				border-bottom: 1px solid rgb(var(--gray-light));
+				border-bottom: 1px solid var(--border);
+			}
+			article:first-of-type {
+				padding-top: 0.5em;
 			}
 			article h2 {
+				margin: 0.15em 0 0.5em;
 				font-size: 1.25em;
-				margin-top: 0.25em;
 			}
 			article h2 a {
 				text-decoration: none;
-				color: rgb(var(--black));
 			}
-			article h2 a:hover {
-				color: var(--accent);
-			}
-			article :global(time) {
-				font-size: 0.8em;
-				color: rgb(var(--gray));
-			}
-			.empty {
-				color: rgb(var(--gray));
-				font-style: italic;
+			.body :global(p:last-child) {
+				margin-bottom: 0;
 			}
 		</style>
 	</head>
@@ -54,11 +48,15 @@ const tils = await Promise.all(
 			{
 				tils.map(({ til, Content }) => (
 					<article>
-						<FormattedDate date={til.data.pubDate} />
+						<div class="meta">
+							<FormattedDate date={til.data.pubDate} />
+						</div>
 						<h2>
 							<a href={`/til/${til.id}/`}>{til.data.title}</a>
 						</h2>
-						<Content />
+						<div class="body">
+							<Content />
+						</div>
 						<TagList tags={til.data.tags} />
 					</article>
 				))

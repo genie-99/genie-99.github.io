@@ -60,6 +60,21 @@ The prose on this site must be mine. That is the point of this blog.
 - `scripts/post.mjs`: the `new` and `publish` commands.
 - RSS (`/rss.xml`) includes blog posts and TILs.
 
+## Design
+
+Clean, with one soft pastel accent ("sky", taken from the avatar background).
+
+- Colors are tokens in `src/styles/global.css`, each written as `light-dark(light, dark)`;
+  dark mode follows the OS. Use the tokens (`--accent`, `--frame`, `--accent-soft`, `--muted`, ...),
+  never raw hex in components. Accent pairs pass WCAG AA (4.5:1); keep it that way.
+- The pastel frame around the viewport is `body::before`.
+- Fonts (self-hosted at build via `fonts` in `astro.config.mjs`): Fraunces for headings
+  (`--font-serif`), Inter for body (`--font-sans`), Fira Code for code (`--font-mono`).
+- Code blocks: Shiki dual themes (`github-light` / `github-dark`), switched in `global.css`.
+- Avatar: `src/assets/avatar.png` (header). Favicons in `public/` (`favicon.ico`,
+  `icon-192.png`, `apple-touch-icon.png`) were cropped from the same illustration.
+- Preview dark mode in dev with `?scheme=dark`.
+
 ## Fixed (ask before changing)
 
 - `site: "https://genie-99.github.io"`, no `base` (repo name is `genie-99.github.io`).

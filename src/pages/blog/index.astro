@@ -4,7 +4,7 @@ import BaseHead from '../../components/BaseHead.astro';
 import EntryList from '../../components/EntryList.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
-import { byNewest } from '../../consts';
+import { byNewest, readingTime } from '../../utils';
 
 const posts = (await getCollection('blog')).sort(byNewest);
 ---
@@ -23,6 +23,7 @@ const posts = (await getCollection('blog')).sort(byNewest);
 					href: `/blog/${post.id}/`,
 					title: post.data.title,
 					date: post.data.pubDate,
+					readingTime: readingTime(post.body),
 					description: post.data.description,
 					tags: post.data.tags,
 				}))}

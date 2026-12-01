@@ -4,7 +4,8 @@ import BaseHead from '../components/BaseHead.astro';
 import EntryList from '../components/EntryList.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE, byNewest } from '../consts';
+import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { byNewest, readingTime } from '../utils';
 
 const posts = (await getCollection('blog')).sort(byNewest).slice(0, 3);
 const tils = (await getCollection('til')).sort(byNewest).slice(0, 5);
@@ -15,27 +16,38 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 5);
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 		<style>
+			.intro {
+				margin-bottom: 3.5em;
+			}
+			.intro h1 span {
+				color: var(--accent);
+			}
 			.intro p {
-				margin: 0 0 0.25em 0;
+				margin: 0 0 0.35em;
+				font-size: 1.05em;
 			}
 			.intro .links {
 				display: flex;
-				gap: 1em;
-				margin-top: 0.75em;
+				gap: 1.25em;
+				margin-top: 1em;
+				font-size: 0.95em;
 			}
-			section {
-				margin-top: 2.5em;
+			section + section {
+				margin-top: 3em;
 			}
 			.section-head {
 				display: flex;
 				align-items: baseline;
 				justify-content: space-between;
+				margin-bottom: 0.5em;
 			}
 			.section-head h2 {
-				font-size: 1.25em;
+				margin: 0;
+				font-size: 1.3em;
 			}
 			.section-head a {
 				font-size: 0.85em;
+				color: var(--muted);
 			}
 		</style>
 	</head>
@@ -43,7 +55,7 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 5);
 		<Header />
 		<main>
 			<section class="intro">
-				<h1>Hi, I'm {AUTHOR.name}.</h1>
+				<h1>Hi, I'm <span>{AUTHOR.name}</span>.</h1>
 				{AUTHOR.intro.map((line) => <p>{line}</p>)}
 				<p class="links">
 					<a href={AUTHOR.github} target="_blank" rel="noopener">GitHub</a>
@@ -62,7 +74,9 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 5);
 						href: `/blog/${post.id}/`,
 						title: post.data.title,
 						date: post.data.pubDate,
+						readingTime: readingTime(post.body),
 						description: post.data.description,
+						tags: post.data.tags,
 					}))}
 				/>
 			</section>
@@ -77,6 +91,7 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 5);
 						href: `/til/${til.id}/`,
 						title: til.data.title,
 						date: til.data.pubDate,
+						tags: til.data.tags,
 					}))}
 				/>
 			</section>

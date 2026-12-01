@@ -13,7 +13,3 @@ export const AUTHOR = {
 	],
 	github: 'https://github.com/genie-99',
 };
-
-// Newest first. Works for any collection entry with a pubDate.
-export const byNewest = (a: { data: { pubDate: Date } }, b: { data: { pubDate: Date } }) =>
-	b.data.pubDate.valueOf() - a.data.pubDate.valueOf();

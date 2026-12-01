@@ -5,29 +5,24 @@ const today = new Date();
 ---
 
 <footer>
-	&copy; {`${today.getFullYear()} ${AUTHOR.name}`}
-	<div class="links">
-		<a href={AUTHOR.github} target="_blank" rel="noopener">GitHub</a>
-		<a href="/rss.xml">RSS</a>
-	</div>
+	<span>&copy; {`${today.getFullYear()} ${AUTHOR.name}`}</span>
+	<a href={AUTHOR.github} target="_blank" rel="noopener">GitHub</a>
+	<a href="/rss.xml">RSS</a>
 </footer>
 <style>
 	footer {
-		padding: 2em 1em 6em 1em;
-		background: linear-gradient(var(--gray-gradient)) no-repeat;
-		color: rgb(var(--gray));
-		text-align: center;
-	}
-	.links {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: center;
-		gap: 1em;
-		margin-top: 0.5em;
+		gap: 0.5em 1.25em;
+		padding: 2em 1em 3em;
+		font-size: 0.85em;
+		color: var(--muted);
 	}
-	.links a {
-		color: rgb(var(--gray));
+	footer a {
+		color: var(--muted);
 	}
-	.links a:hover {
-		color: rgb(var(--gray-dark));
+	footer a:hover {
+		color: var(--accent);
 	}
 </style>
