@@ -1,0 +1,20 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import BlogPost from '../../layouts/BlogPost.astro';
+
+export async function getStaticPaths() {
+	const tils = await getCollection('til');
+	return tils.map((til) => ({
+		params: { slug: til.id },
+		props: til,
+	}));
+}
+type Props = CollectionEntry<'til'>;
+
+const til = Astro.props;
+const { Content } = await render(til);
+---
+
+<BlogPost {...til.data}>
+	<Content />
+</BlogPost>

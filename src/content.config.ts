@@ -2,19 +2,47 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// When you change a schema, update templates/, the pages that render it,
+// and scripts/post.mjs together.
+
+const tags = z.array(z.string()).default([]);
+
+// Long posts, about one a month.
 const blog = defineCollection({
-	// Load Markdown and MDX files in the `src/content/blog/` directory.
 	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
-	// Type-check frontmatter using a schema
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
 			description: z.string(),
-			// Transform string to Date object
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			tags,
 		}),
 });
 
-export const collections = { blog };
+// Short notes, 2-3 a week. No description on purpose: less friction.
+const til = defineCollection({
+	loader: glob({ base: './src/content/til', pattern: '**/*.{md,mdx}' }),
+	schema: z.object({
+		title: z.string(),
+		pubDate: z.coerce.date(),
+		tags,
+	}),
+});
+
+// Portfolio: problem, decisions, result.
+const projects = defineCollection({
+	loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		pubDate: z.coerce.date(),
+		stack: z.array(z.string()).default([]),
+		repo: z.url().optional(),
+		demo: z.url().optional(),
+		featured: z.boolean().default(false),
+	}),
+});
+
+export const collections = { blog, til, projects };

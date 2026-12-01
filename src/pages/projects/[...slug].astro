@@ -1,0 +1,30 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import BlogPost from '../../layouts/BlogPost.astro';
+
+export async function getStaticPaths() {
+	const projects = await getCollection('projects');
+	return projects.map((project) => ({
+		params: { slug: project.id },
+		props: project,
+	}));
+}
+type Props = CollectionEntry<'projects'>;
+
+const project = Astro.props;
+const { title, description, pubDate, stack, repo, demo } = project.data;
+const { Content } = await render(project);
+---
+
+<BlogPost title={title} description={description} pubDate={pubDate} tags={stack}>
+	{
+		(repo || demo) && (
+			<p class="links">
+				{repo && <a href={repo}>Code</a>}
+				{repo && demo && ' · '}
+				{demo && <a href={demo}>Demo</a>}
+			</p>
+		)
+	}
+	<Content />
+</BlogPost>

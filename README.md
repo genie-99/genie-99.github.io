@@ -1,63 +1,32 @@
-# Astro Starter Kit: Blog
+# genie-99.github.io
+
+Source for my personal site and dev blog: **https://genie-99.github.io**
+
+Blog posts, short TIL (Today I Learned) notes, and projects, written in English as part of learning in public.
+
+## Stack
+
+[Astro](https://astro.build) content collections, static output, deployed to GitHub Pages with GitHub Actions on every push to `main`.
+
+## Writing flow
 
 ```sh
-npm create astro@latest -- --template blog
+npm run new -- til "What I learned today"         # draft from a template in drafts/ (not committed)
+# write it, then get feedback with /review-english in Claude Code
+npm run publish -- drafts/til/what-i-learned-today.md  # move into src/content/til/
+git add src/content && git commit -m "Add TIL: ..." && git push  # push = deploy
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-Features:
-
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Command | Action |
+| :-- | :-- |
+| `npm run dev` | Local dev server at `localhost:4321` |
+| `npm run check` | Type-check `.astro` and `.ts` files |
+| `npm run build` | Build to `./dist/` and validate frontmatter |
+| `npm run new -- <blog\|til\|project> "Title"` | Create a draft from `templates/` |
+| `npm run publish -- <draft>` | Publish a draft into `src/content/` |
 
 ## Credit
 
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+Based on the Astro blog starter, which is based on [Bear Blog](https://github.com/HermanMartinus/bearblog/).

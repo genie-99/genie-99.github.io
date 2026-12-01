@@ -1,0 +1,68 @@
+---
+import FormattedDate from './FormattedDate.astro';
+import TagList from './TagList.astro';
+
+export interface Entry {
+	href: string;
+	title: string;
+	date: Date;
+	description?: string;
+	tags?: string[];
+}
+
+interface Props {
+	entries: Entry[];
+}
+
+const { entries } = Astro.props;
+---
+
+{
+	entries.length === 0 ? (
+		<p class="empty">Nothing here yet.</p>
+	) : (
+		<ul class="entries">
+			{entries.map((entry) => (
+				<li>
+					<FormattedDate date={entry.date} />
+					<a href={entry.href}>{entry.title}</a>
+					{entry.description && <p class="description">{entry.description}</p>}
+					<TagList tags={entry.tags} />
+				</li>
+			))}
+		</ul>
+	)
+}
+<style>
+	.entries {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.entries li {
+		display: flex;
+		flex-direction: column;
+		padding: 0.75em 0;
+		border-bottom: 1px solid rgb(var(--gray-light));
+	}
+	.entries li :global(time) {
+		font-size: 0.8em;
+		color: rgb(var(--gray));
+	}
+	.entries a {
+		font-weight: 700;
+		text-decoration: none;
+		color: rgb(var(--black));
+	}
+	.entries a:hover {
+		color: var(--accent);
+	}
+	.description {
+		margin: 0.25em 0 0 0;
+		font-size: 0.9em;
+	}
+	.empty {
+		color: rgb(var(--gray));
+		font-style: italic;
+	}
+</style>

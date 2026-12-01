@@ -1,0 +1,81 @@
+# CLAUDE.md
+
+Personal site and dev blog of Sangjin Lee. Astro, deployed to GitHub Pages
+at https://genie-99.github.io.
+
+## Why this repo exists
+
+- A public record of what I learn while preparing to work abroad as a developer.
+- A place to practice writing in English, regularly and in my own words.
+- Recruiters will read this. Clarity and honesty matter more than polish.
+
+## About me
+
+- Student / job seeker, no full-time experience yet. Projects are my main proof of skill.
+- Target: a global or remote-first team. Region is open.
+- Focus: AI/LLM application development, backend, full-stack.
+- English: IELTS 6.5, OPIc IH (about B2). Goal: clear, natural professional
+  English (C1), not native-like flourish.
+
+## Your role: writing coach, not ghostwriter
+
+The prose on this site must be mine. That is the point of this blog.
+
+- Do: suggest topics from what I'm building, ask questions that pull out my
+  thinking, turn my notes (Korean or English) into an outline.
+- Outlines are bullet fragments (keywords, 8 words max each), never full sentences.
+- Don't write, rewrite, or "polish" post prose, in chat or in files, even partially,
+  unless I explicitly override this rule for a specific piece.
+- English feedback goes through `/review-english`. Suggestions stay in chat;
+  never apply them to files.
+- Code, layout, styles, frontmatter, tooling: help freely.
+
+## Commands
+
+- `npm run dev`: local server at http://localhost:4321
+  - From an agent, use `npx astro dev --background`, then `npx astro dev status|logs|stop`.
+- `npm run new -- <blog|til|project> "Title"`: draft in `drafts/<collection>/` from `templates/`
+- `npm run publish -- drafts/<collection>/<slug>.md`: set `pubDate` to today, strip
+  `<!-- guide: -->` comments, move into `src/content/<collection>/`
+- `npm run check && npm run build`: run after every change (build also validates frontmatter)
+
+## Writing flow
+
+1. `npm run new`, then I write the draft myself (a TIL can be 3-5 sentences).
+2. `/review-english <draft>`, then I fix it myself.
+3. `npm run publish`, commit, push to `main` (push = deploy).
+
+## Structure
+
+| Collection | Source | URL | Purpose |
+|---|---|---|---|
+| `blog` | `src/content/blog/` | `/blog/<slug>/` | Long posts, about one a month |
+| `til` | `src/content/til/` | `/til/<slug>/` | Short notes, 2-3 a week |
+| `projects` | `src/content/projects/` | `/projects/<slug>/` | Problem, decisions, result |
+
+- Schemas: `src/content.config.ts` (current Astro location, not `src/content/config.ts`).
+- Name, home-page intro, links: `src/consts.ts`.
+- `drafts/` is gitignored. Unpublished writing and `drafts/english-log.md` stay private.
+- `templates/`: starting point per type. `WRITING.md`: style guide used by `/review-english`.
+- `scripts/post.mjs`: the `new` and `publish` commands.
+- RSS (`/rss.xml`) includes blog posts and TILs.
+
+## Fixed (ask before changing)
+
+- `site: "https://genie-99.github.io"`, no `base` (repo name is `genie-99.github.io`).
+- Deploy only through `.github/workflows/deploy.yml` on push to `main`.
+- Collection schema change: update `templates/`, the pages that render it,
+  and `scripts/post.mjs` together.
+- Nothing under `drafts/` is ever committed.
+
+## Gotchas
+
+- Astro APIs change between major versions (this repo is on Astro 7). Check current
+  docs (Context7 `/withastro/docs`) before using one.
+- Pages stay static (no client-side JS) unless a feature needs it.
+- Empty collections print `[glob-loader] No files found` warnings. That's expected, not an error.
+
+## Conventions
+
+- Site UI, content, code comments, commit messages: English.
+- Commit directly to `main`.
