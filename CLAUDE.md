@@ -41,9 +41,12 @@ The prose on this site must be mine. That is the point of this blog.
 
 ## Writing flow
 
-1. `npm run new`, then I write the draft myself (a TIL can be 3-5 sentences).
+1. `npm run new`, then I write the draft myself: what I learned today, plus the questions
+   I still have (a TIL can be 3-5 sentences and 1-3 questions).
 2. `/review-english <draft>`, then I fix it myself.
 3. `npm run publish`, commit, push to `main` (push = deploy).
+   When I ask you to "publish" a draft, you may run these three steps for me
+   (`git add src/content && git commit -m "Add TIL: <title>" && git push`), but never touch the prose.
 
 ## Structure
 
@@ -96,5 +99,7 @@ Clean, with one soft pastel accent ("sky", taken from the avatar background).
 
 ## Conventions
 
-- Site UI, content, code comments, commit messages: English.
+- Everything in this repo is English: site UI, posts, templates, docs, code comments,
+  commit messages, and `/review-english` feedback (Korean only when I ask for it).
+  Chatting with me in Korean is fine; nothing Korean goes into the repo.
 - Commit directly to `main`.

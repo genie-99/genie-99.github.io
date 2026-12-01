@@ -19,6 +19,8 @@ const TYPES = {
 const COLLECTIONS = new Set(Object.values(TYPES).map((t) => t.collection));
 const NEEDS_DESCRIPTION = new Set(['blog', 'projects']);
 const GUIDE_COMMENT = /<!--\s*guide:[\s\S]*?-->/g;
+// Optional sections that are dropped on publish when left empty.
+const OPTIONAL_SECTIONS = ['## Questions I still have'];
 
 // YYYY-MM-DD in local time.
 const today = () => new Date().toLocaleDateString('en-CA');
@@ -87,7 +89,16 @@ function publish(input) {
 	if (!existsSync(file)) fail(`${rel(file)} does not exist.`);
 
 	const { frontmatter, body } = splitFrontmatter(readFileSync(file, 'utf8'));
-	const cleanBody = body.replace(GUIDE_COMMENT, '').replace(/\n{3,}/g, '\n\n').trim();
+	let cleanBody = body.replace(GUIDE_COMMENT, '').replace(/\n{3,}/g, '\n\n').trim();
+	for (const heading of emptySections(cleanBody).filter((h) => OPTIONAL_SECTIONS.includes(h))) {
+		cleanBody = cleanBody
+			.split('\n')
+			.filter((line) => line.trim() !== heading)
+			.join('\n')
+			.replace(/\n{3,}/g, '\n\n')
+			.trim();
+		console.log(`  Removed empty optional section: ${heading}`);
+	}
 
 	const hasText = cleanBody.split('\n').some((l) => l.trim() && !l.trim().startsWith('#'));
 	if (!hasText) fail('The draft has no text yet, only headings and guide comments.');

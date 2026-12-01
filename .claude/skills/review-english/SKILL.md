@@ -17,23 +17,25 @@ Review the English in one draft. The goal is that I get better, not that this po
 
 3. **Calibrate**: I'm about B2 (IELTS 6.5, OPIc IH) and aiming for clear professional English (C1).
    Flag real errors and awkward phrasing. Leave choices that are already clear and correct alone. Don't push idioms or a "native" style.
+   Check the "Questions I still have" section too: question word order, and whether each question is specific enough to answer.
 
-4. **Reply in this format.** Explanations in Korean; quotes and suggestions in English.
+4. **Reply in this format, in plain English** (short sentences, no jargon beyond basic grammar terms).
+   Switch an explanation to Korean only if I ask for it.
 
-   ### 반복 패턴 Top 3
-   For each: the pattern (e.g. 관사 누락, 시제 혼용), one example from the draft, and the rule in one line.
+   ### Top 3 patterns
+   For each: the pattern (e.g. missing article, mixed tenses), one example from the draft, and the rule in one line.
    Mark it **(again)** if it also appears in the log.
 
-   ### 문장별 제안 (최대 15개, 글 순서대로)
-   `> original` → `suggestion`: 이유 한 줄
+   ### Sentence suggestions (max 15, in draft order)
+   `> original` → `suggestion`: one-line reason
    Change only what's needed and keep my wording where possible. One sentence per item.
 
-   ### 구조와 명확성
+   ### Structure and clarity
    2-4 bullets: does the first paragraph state the point, is each paragraph one idea, is it easy to skim, what would confuse a reader.
    Write these as questions or pointers, not rewrites.
 
-   ### 잘한 점
-   One or two things to keep doing.
+   ### Keep doing
+   One or two things that worked well.
 
 5. **Log**: append the Top 3 patterns to `drafts/english-log.md`. Create the file with a `# English log` heading if it's missing.
    ```
@@ -42,4 +44,4 @@ Review the English in one draft. The goal is that I get better, not that this po
    ```
    Log nothing else.
 
-6. **End with**: "고친 뒤 다시 `/review-english`를 실행하거나, 준비되면 `npm run publish -- <draft path>`."
+6. **End with**: "Fix it yourself, then run `/review-english` again, or publish with `npm run publish -- <draft path>`."

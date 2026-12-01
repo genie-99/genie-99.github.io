@@ -24,9 +24,11 @@ Developers and hiring managers who skim. They decide in the first paragraph whet
 - **Vague words**: very, things, so, stuff. Replace them with something specific.
 - **Linking**: however, because, as a result, instead. Connect sentences instead of stacking them.
 - **Concise**: cut words that add nothing. "in order to" → "to"; drop "basically", "actually".
+- **Questions**: direct questions invert ("Why does the build fail?"); indirect ones don't
+  ("I wonder why the build fails."). Make each question specific enough that someone could answer it.
 
 ## Shapes
 
-- **TIL**: what I learned → why it matters → a small example. 3-5 sentences.
+- **TIL**: what I learned → why it matters → a small example (3-5 sentences) → questions I still have.
 - **Blog**: context → problem → what I tried → what worked → what I'd do differently.
 - **Project**: problem → decisions and trade-offs → result → what I learned.
