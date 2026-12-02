@@ -1,7 +1,7 @@
 ---
 title: "Four things I put in CLAUDE.md first"
 pubDate: 2026-12-02
-tags: [claude-code, ai, this-site]
+tags: [claude-code, ai]
 ---
 
 When I started this site, I set up four things in `CLAUDE.md`:

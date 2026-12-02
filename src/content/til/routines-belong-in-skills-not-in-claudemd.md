@@ -1,7 +1,7 @@
 ---
 title: "Routines belong in skills, not in CLAUDE.md"
 pubDate: 2026-12-02
-tags: [claude-code, ai, this-site]
+tags: [claude-code, ai]
 ---
 
 Claude Code loads `CLAUDE.md` into every session, so every line in it costs tokens every time. In `/context`, mine takes about 2,000 tokens. That is why I moved my repeated routines into skills, which Claude Code loads in full only when they run. For example, `/publish` moves a draft, checks and builds the site, commits the post, and pushes it to deploy. Its frontmatter includes `disable-model-invocation: true`, so it runs only when I type the command:
