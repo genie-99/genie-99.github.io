@@ -22,7 +22,7 @@ const tils = await Promise.all(
 		<BaseHead title="Today I learned" description="Short notes on things I learned, a few times a week." />
 		<style>
 			article {
-				padding: 1.5em 0;
+				padding: 2.5em 0;
 				border-bottom: 1px solid var(--border);
 			}
 			article:first-of-type {
@@ -30,12 +30,19 @@ const tils = await Promise.all(
 			}
 			article h2 {
 				margin: 0.15em 0 0.5em;
-				font-size: 1.25em;
+				font-size: 1.4em;
 			}
 			article h2 a {
 				text-decoration: none;
 			}
-			.body :global(p:last-child) {
+			/* Headings inside a TIL ("Questions I still have") stay smaller than its title,
+			   so they don't read as the start of the next TIL. */
+			.body :global(:is(h2, h3, h4)) {
+				margin: 1.4em 0 0.4em;
+				font-size: 1em;
+				color: var(--muted);
+			}
+			.body :global(:is(p, ul, ol):last-child) {
 				margin-bottom: 0;
 			}
 		</style>
