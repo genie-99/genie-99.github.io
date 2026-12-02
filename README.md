@@ -14,8 +14,13 @@ Blog posts, short TIL (Today I Learned) notes, and projects, written in English 
 npm run new -- til "What I learned today"         # draft from a template in drafts/ (not committed)
 # write it, then get feedback with /review-english in Claude Code
 npm run publish -- drafts/til/what-i-learned-today.md  # move into src/content/til/
-git add src/content && git commit -m "Add TIL: ..." && git push  # push = deploy
+git add src/content src/assets && git commit -m "Add TIL: ..." && git push  # push = deploy
 ```
+
+Images: save them in `drafts/images/` and link them as `![alt](../images/file.png)`.
+`npm run publish` copies them into `src/assets/<collection>/<slug>/` and fixes the links.
+
+In Claude Code, `/publish drafts/til/what-i-learned-today.md` runs the last two steps, plus check and build.
 
 ## Commands
 

@@ -20,7 +20,8 @@ featured: false
 
 ## Result
 
-<!-- guide: What works now? Numbers, screenshots, or a demo link. -->
+<!-- guide: What works now? Numbers, screenshots, or a demo link.
+  Screenshot: save it in drafts/images/, then write ![What it shows](../images/<file>). -->
 
 ## What I learned
 

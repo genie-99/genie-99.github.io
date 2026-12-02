@@ -36,7 +36,10 @@ The prose on this site must be mine. That is the point of this blog.
   - From an agent, use `npx astro dev --background`, then `npx astro dev status|logs|stop`.
 - `npm run new -- <blog|til|project> "Title"`: draft in `drafts/<collection>/` from `templates/`
 - `npm run publish -- drafts/<collection>/<slug>.md`: set `pubDate` to today, strip
-  `<!-- guide: -->` comments, move into `src/content/<collection>/`
+  `<!-- guide: -->` comments, move into `src/content/<collection>/`, copy linked images into
+  `src/assets/<collection>/<slug>/` and rewrite their links
+- `/publish <draft path>` (Claude Code skill): `npm run publish`, check, build, commit that file
+  and its images, push to `main`. With `drafts/intro.md`, copies the intro into `AUTHOR.intro` instead.
 - `npm run check && npm run build`: run after every change (build also validates frontmatter)
 
 ## Writing flow
@@ -44,9 +47,9 @@ The prose on this site must be mine. That is the point of this blog.
 1. `npm run new`, then I write the draft myself: what I learned today, plus the questions
    I still have (a TIL can be 3-5 sentences and 1-3 questions).
 2. `/review-english <draft>`, then I fix it myself.
-3. `npm run publish`, commit, push to `main` (push = deploy).
-   When I ask you to "publish" a draft, you may run these three steps for me
-   (`git add src/content && git commit -m "Add TIL: <title>" && git push`), but never touch the prose.
+3. `/publish <draft path>`: move, check, build, commit, push to `main` (push = deploy).
+   When I ask you to "publish" a draft in other words, follow `.claude/skills/publish/SKILL.md`.
+   Never touch the prose.
 
 ## Structure
 
@@ -57,10 +60,15 @@ The prose on this site must be mine. That is the point of this blog.
 | `projects` | `src/content/projects/` | `/projects/<slug>/` | Problem, decisions, result |
 
 - Schemas: `src/content.config.ts` (current Astro location, not `src/content/config.ts`).
-- Name, home-page intro, links: `src/consts.ts`.
+- Name, home-page intro, links: `src/consts.ts`. The intro's source is `drafts/intro.md`.
 - `drafts/` is gitignored. Unpublished writing and `drafts/english-log.md` stay private.
+- Post images: saved in `drafts/images/`, linked from a draft as `![alt](../images/<file>)` (file names
+  without spaces). Publish copies them to `src/assets/<collection>/<slug>/`; Astro builds them as WebP.
 - `templates/`: starting point per type. `WRITING.md`: style guide used by `/review-english`.
 - `scripts/post.mjs`: the `new` and `publish` commands.
+- `.claude/skills/`: `review-english` (feedback) and `publish` (publish + deploy).
+  `review-english` runs on Sonnet (`model: sonnet`). That may not apply in auto or plan mode;
+  there, use `claude -p --model sonnet "/review-english <draft>"`.
 - RSS (`/rss.xml`) includes blog posts and TILs.
 
 ## Design

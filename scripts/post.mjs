@@ -2,8 +2,9 @@
 // Draft and publish helper.
 //   npm run new -- <blog|til|project> "Title"         -> drafts/<collection>/<slug>.md
 //   npm run publish -- drafts/<collection>/<slug>.md  -> src/content/<collection>/<slug>.md
+//     Images it links to (![alt](../images/name.png)) are copied to src/assets/<collection>/<slug>/.
 // When you change a collection schema in src/content.config.ts, update this file too.
-import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -21,6 +22,11 @@ const NEEDS_DESCRIPTION = new Set(['blog', 'projects']);
 const GUIDE_COMMENT = /<!--\s*guide:[\s\S]*?-->/g;
 // Optional sections that are dropped on publish when left empty.
 const OPTIONAL_SECTIONS = ['## Questions I still have'];
+// Fenced code blocks and code spans: image syntax inside them is left alone.
+const CODE = /(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)/;
+const IMAGE = /!\[([^\]]*)\]\(([^)]*)\)/g;
+// URLs (https:, data:, ...) and /paths (served from public/) are not draft images.
+const NOT_LOCAL = /^([a-z][a-z0-9+.-]*:|\/|#)/i;
 
 // YYYY-MM-DD in local time.
 const today = () => new Date().toLocaleDateString('en-CA');
@@ -78,6 +84,49 @@ function emptySections(body) {
 	});
 }
 
+// Points every local image link at src/assets/<collection>/<slug>/<file>.
+// Fails before anything is written if an image is missing or outside drafts/.
+// Returns the new body and the files to copy (source -> destination).
+function planImages(body, draftFile, collection, slug) {
+	const assetDir = path.join(ROOT, 'src', 'assets', collection, slug);
+	const contentDir = path.join(ROOT, 'src', 'content', collection);
+	const copies = new Map();
+	const sourceOf = new Map();
+
+	const rewrite = (whole, alt, inside) => {
+		const link = inside.trim();
+		const match = link.match(/^<([^>]+)>(\s+.*)?$/) ?? link.match(/^(\S+)(\s+["'(].*)?$/);
+		if (!match) fail(`Image path has spaces: ${link}. Rename the file, for example dns-check.png.`);
+		const [, src, title = ''] = match;
+		if (NOT_LOCAL.test(src)) return whole;
+
+		const source = path.resolve(path.dirname(draftFile), decodeURI(src));
+		if (path.relative(DRAFTS, source).startsWith('..')) {
+			fail(`${src}: put the image in drafts/images/ and link it as ../images/<file>.`);
+		}
+		if (!existsSync(source)) fail(`Image not found: ${rel(source)} (linked as ${src}).`);
+
+		const dest = path.join(assetDir, path.basename(source));
+		if (sourceOf.has(dest) && sourceOf.get(dest) !== source) {
+			fail(`Two different images are named ${path.basename(source)}. Rename one.`);
+		}
+		if (existsSync(dest) && !readFileSync(dest).equals(readFileSync(source))) {
+			fail(`${rel(dest)} already exists with different content.`);
+		}
+		sourceOf.set(dest, source);
+		copies.set(source, dest);
+		if (!alt.trim()) console.warn(`! Image without alt text: ${src} (describe it in a few words)`);
+
+		const newSrc = path.relative(contentDir, dest).split(path.sep).join('/');
+		return `![${alt}](${/\s/.test(newSrc) ? `<${newSrc}>` : newSrc}${title})`;
+	};
+
+	// split() with a capture group keeps the code parts at odd indexes.
+	const parts = body.split(CODE);
+	for (let i = 0; i < parts.length; i += 2) parts[i] = parts[i].replace(IMAGE, rewrite);
+	return { body: parts.join(''), copies };
+}
+
 function publish(input) {
 	if (!input) fail('Missing draft path. Example: npm run publish -- drafts/til/my-note.md');
 	// npm runs scripts from the project root; resolve against where the command was typed.
@@ -115,13 +164,21 @@ function publish(input) {
 		console.warn(`! Empty section: ${heading} (fill it in or delete the heading)`);
 	}
 
+	const images = planImages(cleanBody, file, collection, name.replace(/\.md$/, ''));
+
+	for (const [source, dest] of images.copies) {
+		mkdirSync(path.dirname(dest), { recursive: true });
+		copyFileSync(source, dest);
+	}
 	const date = today();
 	const updated = frontmatter.replace(/^pubDate:.*$/m, `pubDate: ${date}`);
-	writeFileSync(target, `---\n${updated}\n---\n\n${cleanBody}\n`);
+	writeFileSync(target, `---\n${updated}\n---\n\n${images.body}\n`);
 	unlinkSync(file);
 
 	console.log(`✔ Published ${rel(target)} (pubDate ${date})`);
-	console.log('  Next: npm run build, then commit and push to deploy.');
+	for (const [source, dest] of images.copies) console.log(`✔ Copied image ${rel(source)} -> ${rel(dest)}`);
+	const what = images.copies.size ? 'the post and its images' : 'the post';
+	console.log(`  Next: npm run build, then commit ${what} and push to deploy.`);
 }
 
 const [command, ...args] = process.argv.slice(2);

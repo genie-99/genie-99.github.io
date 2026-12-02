@@ -10,7 +10,8 @@ tags: []
 
 <!-- guide: 2) Why does it matter? What problem did it solve? -->
 
-<!-- guide: 3) A small example: code, a command, or an error message. -->
+<!-- guide: 3) A small example: code, a command, an error message, or one screenshot
+  (save it in drafts/images/, then write ![What it shows](../images/<file>)). -->
 
 ## Questions I still have
 

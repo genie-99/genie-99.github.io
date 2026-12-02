@@ -13,7 +13,8 @@ tags: []
 
 ## Problem
 
-<!-- guide: What went wrong or what was unclear? Show the error, the numbers, or the code. -->
+<!-- guide: What went wrong or what was unclear? Show the error, the numbers, or the code.
+  Screenshot: save it in drafts/images/, then write ![What it shows](../images/<file>). -->
 
 ## What I tried
 

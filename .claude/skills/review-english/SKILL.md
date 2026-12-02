@@ -2,6 +2,7 @@
 name: review-english
 description: Review the English in a blog draft without rewriting it. Reports recurring error patterns, sentence-level suggestions, and structure feedback, then logs the patterns to drafts/english-log.md.
 disable-model-invocation: true
+model: sonnet
 argument-hint: "[draft path, default: most recently edited file in drafts/]"
 ---
 
