@@ -1,6 +1,7 @@
 /*
   Clean layout with a soft pastel accent.
-  Colors use light-dark(), so each token holds both themes and follows the OS setting.
+  Colors use light-dark(), so each token holds both themes. The theme follows the OS setting
+  until the visitor picks one with the header toggle.
   Layout started from Bear Blog's default CSS (MIT): https://github.com/HermanMartinus/bearblog
 */
 
@@ -25,7 +26,7 @@
 	--content: 680px;
 }
 
-/* Force a theme: ?scheme=dark in dev, or a future toggle. */
+/* Force a theme: set by the header toggle (see BaseHead.astro and Header.astro), or ?scheme=dark in dev. */
 :root[data-scheme='light'] {
 	color-scheme: light;
 }

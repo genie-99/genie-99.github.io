@@ -76,7 +76,9 @@ The prose on this site must be mine. That is the point of this blog.
 Clean, with one soft pastel accent ("sky", taken from the avatar background).
 
 - Colors are tokens in `src/styles/global.css`, each written as `light-dark(light, dark)`;
-  dark mode follows the OS. Use the tokens (`--accent`, `--frame`, `--accent-soft`, `--muted`, ...),
+  the theme follows the OS until a visitor picks one with the header toggle (saved in
+  `localStorage` as `scheme`, applied as `data-scheme` on `<html>`).
+  Use the tokens (`--accent`, `--frame`, `--accent-soft`, `--muted`, ...),
   never raw hex in components. Accent pairs pass WCAG AA (4.5:1); keep it that way.
 - The pastel frame around the viewport is `body::before`.
 - Fonts (self-hosted at build via `fonts` in `astro.config.mjs`): Fraunces for headings
@@ -102,7 +104,8 @@ Clean, with one soft pastel accent ("sky", taken from the avatar background).
 
 - Astro APIs change between major versions (this repo is on Astro 7). Check current
   docs (Context7 `/withastro/docs`) before using one.
-- Pages stay static (no client-side JS) unless a feature needs it.
+- Pages stay static (no client-side JS) unless a feature needs it. The only exception so far is the
+  theme toggle: an inline script in `BaseHead.astro` (applies the theme before paint) and one in `Header.astro`.
 - Empty collections print `[glob-loader] No files found` warnings. That's expected, not an error.
 
 ## Conventions

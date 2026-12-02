@@ -15,9 +15,40 @@ import HeaderLink from './HeaderLink.astro';
 			<HeaderLink href="/blog">Blog</HeaderLink>
 			<HeaderLink href="/til">TIL</HeaderLink>
 			<HeaderLink href="/projects">Projects</HeaderLink>
+			<button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+				<svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="12" cy="12" r="4"></circle>
+					<path
+						d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+					></path>
+				</svg>
+				<svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+				</svg>
+			</button>
 		</div>
 	</nav>
 </header>
+<script>
+	// Light/dark toggle. BaseHead's inline script sets data-scheme before paint;
+	// this button flips it and saves the choice for the next visit.
+	const root = document.documentElement;
+	const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+	const sync = () => button?.setAttribute('aria-pressed', String(root.dataset.scheme === 'dark'));
+
+	sync();
+	matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+	button?.addEventListener('click', () => {
+		const next = root.dataset.scheme === 'dark' ? 'light' : 'dark';
+		root.dataset.scheme = next;
+		try {
+			localStorage.setItem('scheme', next);
+		} catch {
+			// Private mode or storage disabled: the choice lasts until the page is left.
+		}
+		sync();
+	});
+</script>
 <style>
 	nav {
 		display: flex;
@@ -47,7 +78,48 @@ import HeaderLink from './HeaderLink.astro';
 	}
 	.links {
 		display: flex;
+		align-items: center;
 		gap: 1.25em;
+	}
+	/* Shown only when the theme script ran (it sets data-scheme), so it never appears without JS.
+	   The icon shows the theme you switch to: sun in dark mode, moon in light mode. */
+	.theme-toggle {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		width: 2em;
+		height: 2em;
+		margin-left: -0.35em;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: var(--muted);
+		cursor: pointer;
+	}
+	:global(:root[data-scheme]) .theme-toggle {
+		display: inline-flex;
+	}
+	.theme-toggle:hover {
+		color: var(--text);
+		background: var(--accent-soft);
+	}
+	.theme-toggle:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	.theme-toggle svg {
+		width: 1.15em;
+		height: 1.15em;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	:global(:root[data-scheme='dark']) .moon,
+	:global(:root[data-scheme='light']) .sun {
+		display: none;
 	}
 	.links :global(a) {
 		font-size: 0.95em;
