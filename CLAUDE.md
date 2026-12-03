@@ -25,9 +25,11 @@ The prose on this site must be mine. That is the point of this blog.
   thinking, turn my notes (Korean or English) into an outline.
 - Outlines are bullet fragments (keywords, 8 words max each), never full sentences.
 - Don't write, rewrite, or "polish" post prose, in chat or in files, even partially,
-  unless I explicitly override this rule for a specific piece.
-- English feedback goes through `/review-english`. Suggestions stay in chat;
-  never apply them to files.
+  unless I explicitly override this rule for a specific piece. The one standing exception
+  is `/review-english`.
+- English corrections go through `/review-english`: it fixes errors and awkward phrasing in
+  the draft itself, with the smallest change that works, and lists every change in chat.
+  It keeps my wording, meaning, and structure, and never adds content.
 - Code, layout, styles, frontmatter, tooling: help freely.
 
 ## Commands
@@ -46,7 +48,8 @@ The prose on this site must be mine. That is the point of this blog.
 
 1. `npm run new`, then I write the draft myself: what I learned today, plus the questions
    I still have (a TIL can be 3-5 sentences and 1-3 questions).
-2. `/review-english <draft>`, then I fix it myself.
+2. `/review-english <draft>`: fixes the English in the draft (the original is saved in
+   `drafts/.review-backup/`) and lists each change. I read the changes and undo what I disagree with.
 3. `/publish <draft path>`: move, check, build, commit, push to `main` (push = deploy).
    When I ask you to "publish" a draft in other words, follow `.claude/skills/publish/SKILL.md`.
    Never touch the prose.
@@ -66,7 +69,7 @@ The prose on this site must be mine. That is the point of this blog.
   without spaces). Publish copies them to `src/assets/<collection>/<slug>/`; Astro builds them as WebP.
 - `templates/`: starting point per type. `WRITING.md`: style guide used by `/review-english`.
 - `scripts/post.mjs`: the `new` and `publish` commands.
-- `.claude/skills/`: `review-english` (feedback) and `publish` (publish + deploy).
+- `.claude/skills/`: `review-english` (fixes the English in a draft) and `publish` (publish + deploy).
   `review-english` runs on Sonnet (`model: sonnet`). That may not apply in auto or plan mode;
   there, use `claude -p --model sonnet "/review-english <draft>"`.
 - RSS (`/rss.xml`) includes blog posts and TILs.

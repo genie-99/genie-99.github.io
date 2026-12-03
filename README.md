@@ -12,7 +12,7 @@ Blog posts, short TIL (Today I Learned) notes, and projects, written in English 
 
 ```sh
 npm run new -- til "What I learned today"         # draft from a template in drafts/ (not committed)
-# write it, then get feedback with /review-english in Claude Code
+# write it, then fix the English with /review-english in Claude Code
 npm run publish -- drafts/til/what-i-learned-today.md  # move into src/content/til/
 git add src/content src/assets && git commit -m "Add TIL: ..." && git push  # push = deploy
 ```
