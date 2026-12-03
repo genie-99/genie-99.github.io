@@ -3,6 +3,13 @@ title: {{title}}
 description: ""
 pubDate: {{date}}
 tags: []
+# Optional big photo under the title. Save it in drafts/images/, then remove the # marks.
+# heroImage: ../images/<file>
+# heroAlt: "What the photo shows"
+# heroCredit: "Photographer's name"
+# heroCreditUrl: "https://unsplash.com/@..."
+# heroSource: "Unsplash"
+# heroSourceUrl: "https://unsplash.com/photos/..."
 ---
 
 <!-- guide: Put the main point in the first paragraph. The reader should know what they will get. Guide comments are removed on publish. -->

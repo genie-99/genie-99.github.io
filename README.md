@@ -19,6 +19,7 @@ git add src/content src/assets && git commit -m "Add TIL: ..." && git push  # pu
 
 Images: save them in `drafts/images/` and link them as `![alt](../images/file.png)`.
 `npm run publish` copies them into `src/assets/<collection>/<slug>/` and fixes the links.
+A blog post's cover photo goes in the frontmatter as `heroImage: ../images/file.jpg` (see `templates/blog.md`).
 
 In Claude Code, `/publish drafts/til/what-i-learned-today.md` runs the last two steps, plus check and build.
 

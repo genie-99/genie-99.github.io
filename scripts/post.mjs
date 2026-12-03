@@ -2,7 +2,8 @@
 // Draft and publish helper.
 //   npm run new -- <blog|til|project> "Title"         -> drafts/<collection>/<slug>.md
 //   npm run publish -- drafts/<collection>/<slug>.md  -> src/content/<collection>/<slug>.md
-//     Images it links to (![alt](../images/name.png)) are copied to src/assets/<collection>/<slug>/.
+//     Images it links to (![alt](../images/name.png), and heroImage: ../images/name.jpg in the
+//     frontmatter) are copied to src/assets/<collection>/<slug>/.
 // When you change a collection schema in src/content.config.ts, update this file too.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -25,6 +26,7 @@ const OPTIONAL_SECTIONS = ['## Questions I still have'];
 // Fenced code blocks and code spans: image syntax inside them is left alone.
 const CODE = /(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)/;
 const IMAGE = /!\[([^\]]*)\]\(([^)]*)\)/g;
+const HERO_IMAGE = /^(heroImage:[ \t]*)(.*)$/m;
 // URLs (https:, data:, ...) and /paths (served from public/) are not draft images.
 const NOT_LOCAL = /^([a-z][a-z0-9+.-]*:|\/|#)/i;
 
@@ -84,22 +86,18 @@ function emptySections(body) {
 	});
 }
 
-// Points every local image link at src/assets/<collection>/<slug>/<file>.
+// Points every local image at src/assets/<collection>/<slug>/<file>: links in the body
+// and heroImage in the frontmatter.
 // Fails before anything is written if an image is missing or outside drafts/.
-// Returns the new body and the files to copy (source -> destination).
-function planImages(body, draftFile, collection, slug) {
+// Returns the new frontmatter and body, and the files to copy (source -> destination).
+function planImages(frontmatter, body, draftFile, collection, slug) {
 	const assetDir = path.join(ROOT, 'src', 'assets', collection, slug);
 	const contentDir = path.join(ROOT, 'src', 'content', collection);
 	const copies = new Map();
 	const sourceOf = new Map();
 
-	const rewrite = (whole, alt, inside) => {
-		const link = inside.trim();
-		const match = link.match(/^<([^>]+)>(\s+.*)?$/) ?? link.match(/^(\S+)(\s+["'(].*)?$/);
-		if (!match) fail(`Image path has spaces: ${link}. Rename the file, for example dns-check.png.`);
-		const [, src, title = ''] = match;
-		if (NOT_LOCAL.test(src)) return whole;
-
+	// Checks one image path from the draft, plans its copy, and returns its path from the published file.
+	const place = (src) => {
 		const source = path.resolve(path.dirname(draftFile), decodeURI(src));
 		if (path.relative(DRAFTS, source).startsWith('..')) {
 			fail(`${src}: put the image in drafts/images/ and link it as ../images/<file>.`);
@@ -115,16 +113,35 @@ function planImages(body, draftFile, collection, slug) {
 		}
 		sourceOf.set(dest, source);
 		copies.set(source, dest);
-		if (!alt.trim()) console.warn(`! Image without alt text: ${src} (describe it in a few words)`);
+		return path.relative(contentDir, dest).split(path.sep).join('/');
+	};
 
-		const newSrc = path.relative(contentDir, dest).split(path.sep).join('/');
+	const rewrite = (whole, alt, inside) => {
+		const link = inside.trim();
+		const match = link.match(/^<([^>]+)>(\s+.*)?$/) ?? link.match(/^(\S+)(\s+["'(].*)?$/);
+		if (!match) fail(`Image path has spaces: ${link}. Rename the file, for example dns-check.png.`);
+		const [, src, title = ''] = match;
+		if (NOT_LOCAL.test(src)) return whole;
+
+		const newSrc = place(src);
+		if (!alt.trim()) console.warn(`! Image without alt text: ${src} (describe it in a few words)`);
 		return `![${alt}](${/\s/.test(newSrc) ? `<${newSrc}>` : newSrc}${title})`;
 	};
 
 	// split() with a capture group keeps the code parts at odd indexes.
 	const parts = body.split(CODE);
 	for (let i = 0; i < parts.length; i += 2) parts[i] = parts[i].replace(IMAGE, rewrite);
-	return { body: parts.join(''), copies };
+
+	// heroImage: ../images/<file> (blog posts: the big photo under the title).
+	const newFrontmatter = frontmatter.replace(HERO_IMAGE, (_, key, value) => {
+		const src = value.trim().replace(/^(["'])(.*)\1$/, '$2');
+		if (!src) fail('heroImage is empty. Write heroImage: ../images/<file>, or delete the line.');
+		if (NOT_LOCAL.test(src)) fail(`heroImage: ${src}: save the photo in drafts/images/ and write ../images/<file>.`);
+		if (/\s/.test(src)) fail(`Image path has spaces: ${src}. Rename the file, for example dns-check.png.`);
+		return `${key}${place(src)}`;
+	});
+
+	return { frontmatter: newFrontmatter, body: parts.join(''), copies };
 }
 
 function publish(input) {
@@ -164,14 +181,19 @@ function publish(input) {
 		console.warn(`! Empty section: ${heading} (fill it in or delete the heading)`);
 	}
 
-	const images = planImages(cleanBody, file, collection, name.replace(/\.md$/, ''));
+	// Template hints in the frontmatter are # comment lines: drop them like guide comments.
+	const cleanFrontmatter = frontmatter
+		.split('\n')
+		.filter((line) => !line.startsWith('#'))
+		.join('\n');
+	const images = planImages(cleanFrontmatter, cleanBody, file, collection, name.replace(/\.md$/, ''));
 
 	for (const [source, dest] of images.copies) {
 		mkdirSync(path.dirname(dest), { recursive: true });
 		copyFileSync(source, dest);
 	}
 	const date = today();
-	const updated = frontmatter.replace(/^pubDate:.*$/m, `pubDate: ${date}`);
+	const updated = images.frontmatter.replace(/^pubDate:.*$/m, `pubDate: ${date}`);
 	writeFileSync(target, `---\n${updated}\n---\n\n${images.body}\n`);
 	unlinkSync(file);
 

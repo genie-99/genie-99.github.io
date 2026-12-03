@@ -1,4 +1,6 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import FormattedDate from './FormattedDate.astro';
 import TagList from './TagList.astro';
 
@@ -9,6 +11,7 @@ export interface Entry {
 	readingTime?: string;
 	description?: string;
 	tags?: string[];
+	image?: ImageMetadata;
 }
 
 interface Props {
@@ -32,6 +35,18 @@ const { entries } = Astro.props;
 						<FormattedDate date={entry.date} />
 						{entry.readingTime && <span> · {entry.readingTime}</span>}
 					</div>
+					{entry.image && (
+						// Same link as the title, so it is hidden from keyboard and screen readers.
+						<a class="photo" href={entry.href} tabindex="-1" aria-hidden="true">
+							<Image
+								src={entry.image}
+								alt=""
+								width={Math.min(1360, entry.image.width)}
+								widths={[680, 1020, 1360]}
+								sizes="(min-width: 720px) 680px, 100vw"
+							/>
+						</a>
+					)}
 					{entry.description && <p class="description">{entry.description}</p>}
 					<TagList tags={entry.tags} />
 				</li>
@@ -65,5 +80,17 @@ const { entries } = Astro.props;
 	.description {
 		margin: 0.35em 0 0;
 		font-size: 0.95em;
+	}
+	.photo {
+		display: block;
+		margin: 0.75em 0;
+	}
+	.photo :global(img) {
+		display: block;
+		width: 100%;
+		transition: opacity 0.15s ease;
+	}
+	.photo:hover :global(img) {
+		opacity: 0.85;
 	}
 </style>

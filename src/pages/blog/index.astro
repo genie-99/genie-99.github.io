@@ -26,6 +26,7 @@ const posts = (await getCollection('blog')).sort(byNewest);
 					readingTime: readingTime(post.body),
 					description: post.data.description,
 					tags: post.data.tags,
+					image: post.data.heroImage,
 				}))}
 			/>
 		</main>

@@ -20,7 +20,8 @@ Follow the "Your role" rules in CLAUDE.md: never write or change the prose (the 
 3. **Post: move it**: `npm run publish -- <path>`.
    It sets `pubDate` to today, strips `<!-- guide: -->` comments, drops an empty "Questions I still have" section,
    moves the file into `src/content/<collection>/`, and copies the images it links to
-   (`![alt](../images/<file>)`) into `src/assets/<collection>/<slug>/`, rewriting the links.
+   (`![alt](../images/<file>)`, and `heroImage:` in the frontmatter) into `src/assets/<collection>/<slug>/`,
+   rewriting the links.
    If it fails (missing title or description, no text yet, image not found, ...), stop and show the message.
    Don't fill anything in for me, alt text included.
 

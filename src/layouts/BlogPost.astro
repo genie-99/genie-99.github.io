@@ -14,11 +14,29 @@ interface Props {
 	pubDate: Date;
 	updatedDate?: Date;
 	heroImage?: ImageMetadata;
+	heroAlt?: string;
+	heroCredit?: string;
+	heroCreditUrl?: string;
+	heroSource?: string;
+	heroSourceUrl?: string;
 	tags?: string[];
 	readingTime?: string;
 }
 
-const { title, description, pubDate, updatedDate, heroImage, tags, readingTime } = Astro.props;
+const {
+	title,
+	description,
+	pubDate,
+	updatedDate,
+	heroImage,
+	heroAlt,
+	heroCredit,
+	heroCreditUrl,
+	heroSource,
+	heroSourceUrl,
+	tags,
+	readingTime,
+} = Astro.props;
 ---
 
 <html lang="en">
@@ -36,12 +54,32 @@ const { title, description, pubDate, updatedDate, heroImage, tags, readingTime }
 			.post-header :global(.tags) {
 				margin-top: 0.75em;
 			}
-			.hero-image {
-				margin-bottom: 2em;
+			/* With a photo, the photo separates the header from the text instead of the line. */
+			.post-header:has(+ .hero) {
+				margin-bottom: 1.75em;
+				padding-bottom: 0;
+				border-bottom: none;
 			}
-			.hero-image :global(img) {
+			.hero {
+				margin: 0 0 2.5em;
+			}
+			/* Full-bleed: edge to edge inside the pastel frame, in the photo's own shape. */
+			.hero :global(img) {
 				display: block;
-				width: 100%;
+				width: calc(100vw - 2 * var(--frame-width));
+				max-width: none;
+				height: auto;
+				margin-left: calc(50% - 50vw + var(--frame-width));
+				border-radius: 0;
+			}
+			.hero figcaption {
+				margin-top: 0.5em;
+				color: var(--muted);
+				font-size: 0.8em;
+			}
+			/* Where scrollbars take space, 100vw is a little wider than the page: no sideways scroll. */
+			:global(body) {
+				overflow-x: clip;
 			}
 			.prose :global(h2) {
 				margin-top: 2em;
@@ -71,9 +109,27 @@ const { title, description, pubDate, updatedDate, heroImage, tags, readingTime }
 				</header>
 				{
 					heroImage && (
-						<div class="hero-image">
-							<Image width={1020} height={510} src={heroImage} alt="" />
-						</div>
+						<figure class="hero">
+							<Image
+								src={heroImage}
+								alt={heroAlt ?? ''}
+								width={Math.min(2400, heroImage.width)}
+								widths={[800, 1200, 1600, 2000, 2400, 3200]}
+								sizes="100vw"
+								priority
+							/>
+							{heroCredit && (
+								<figcaption>
+									Photo by {heroCreditUrl ? <a href={heroCreditUrl}>{heroCredit}</a> : heroCredit}
+									{heroSource && (
+										<>
+											{' '}
+											on {heroSourceUrl ? <a href={heroSourceUrl}>{heroSource}</a> : heroSource}
+										</>
+									)}
+								</figcaption>
+							)}
+						</figure>
 					)
 				}
 				<div class="prose">

@@ -16,7 +16,14 @@ const blog = defineCollection({
 			description: z.string(),
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
+			// Big photo under the title, with a credit line under it:
+			// "Photo by <heroCredit> on <heroSource>", each linked when its URL is set.
 			heroImage: z.optional(image()),
+			heroAlt: z.string().optional(),
+			heroCredit: z.string().optional(),
+			heroCreditUrl: z.url().optional(),
+			heroSource: z.string().optional(),
+			heroSourceUrl: z.url().optional(),
 			tags,
 		}),
 });

@@ -77,6 +77,7 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 5);
 						readingTime: readingTime(post.body),
 						description: post.data.description,
 						tags: post.data.tags,
+						image: post.data.heroImage,
 					}))}
 				/>
 			</section>

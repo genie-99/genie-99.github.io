@@ -3,6 +3,11 @@ title: "Finding a bottleneck in six hours"
 description: "How I used an agents.md file to guide AI through a six-hour assignment: analyzing a company and finding its bottleneck."
 pubDate: 2026-12-03
 tags: [ai, agents, career]
+heroImage: ../../assets/blog/finding-a-bottleneck-in-six-hours/elle-morre-Xqr87FWe9e0-unsplash.jpg
+heroCredit: "Elle Morre"
+heroCreditUrl: "https://unsplash.com/@ellekodak?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText"
+heroSource: "Unsplash"
+heroSourceUrl: "https://unsplash.com/photos/Xqr87FWe9e0?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText"
 ---
 
 ## The assignment

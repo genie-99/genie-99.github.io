@@ -67,6 +67,9 @@ The prose on this site must be mine. That is the point of this blog.
 - `drafts/` is gitignored. Unpublished writing and `drafts/english-log.md` stay private.
 - Post images: saved in `drafts/images/`, linked from a draft as `![alt](../images/<file>)` (file names
   without spaces). Publish copies them to `src/assets/<collection>/<slug>/`; Astro builds them as WebP.
+- Blog cover photo: `heroImage: ../images/<file>` in a draft's frontmatter (publish copies it too), with
+  optional `heroAlt` and a credit line (`heroCredit`, `heroCreditUrl`, `heroSource`, `heroSourceUrl`).
+  Shown full-bleed under the title (like no.lol), and in the post lists on the home page and `/blog/`.
 - `templates/`: starting point per type. `WRITING.md`: style guide used by `/review-english`.
 - `scripts/post.mjs`: the `new` and `publish` commands.
 - `.claude/skills/`: `review-english` (fixes the English in a draft) and `publish` (publish + deploy).
