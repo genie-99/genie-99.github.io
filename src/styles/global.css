@@ -28,17 +28,25 @@
 	/* Custom cursors (public/cursors/): image, hotspot (x y), then the system cursor as a fallback. */
 	--cursor-default: url('/cursors/arrow.svg') 4 2, auto;
 	--cursor-pointer: url('/cursors/pointer.svg') 12 3, pointer;
+	--cursor-text: url('/cursors/text.svg') 16 16, text;
 }
 
 html {
 	cursor: var(--cursor-default);
 }
 
-a,
-button,
-summary,
-label[for],
-[role='button'] {
+/* Text blocks show the I-beam over their whole box (CSS can't target only the glyphs). */
+:where(p, li, dt, dd, h1, h2, h3, h4, h5, h6, blockquote, pre, code, td, th, figcaption, time) {
+	cursor: var(--cursor-text);
+}
+
+:where(img, svg, picture, video) {
+	cursor: var(--cursor-default);
+}
+
+/* Interactive elements, and everything inside them, keep the pointer. */
+:is(a, button, summary, label[for], [role='button']),
+:is(a, button, summary, label[for], [role='button']) * {
 	cursor: var(--cursor-pointer);
 }
 
