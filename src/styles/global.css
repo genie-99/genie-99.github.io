@@ -24,6 +24,22 @@
 	--frame-width: 10px;
 	--radius: 12px;
 	--content: 680px;
+
+	/* Custom cursors (public/cursors/): image, hotspot (x y), then the system cursor as a fallback. */
+	--cursor-default: url('/cursors/arrow.svg') 4 2, auto;
+	--cursor-pointer: url('/cursors/pointer.svg') 12 3, pointer;
+}
+
+html {
+	cursor: var(--cursor-default);
+}
+
+a,
+button,
+summary,
+label[for],
+[role='button'] {
+	cursor: var(--cursor-pointer);
 }
 
 /* Force a theme: set by the header toggle (see BaseHead.astro and Header.astro), or ?scheme=dark in dev. */

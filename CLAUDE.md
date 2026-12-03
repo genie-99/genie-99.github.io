@@ -92,6 +92,9 @@ Clean, with one soft pastel accent ("sky", taken from the avatar background).
 - Code blocks: Shiki dual themes (`github-light` / `github-dark`), switched in `global.css`.
 - Avatar: `src/assets/avatar.png` (header). Favicons in `public/` (`favicon.ico`,
   `icon-192.png`, `apple-touch-icon.png`) were cropped from the same illustration.
+- Cursors: `public/cursors/arrow.svg` (default) and `pointer.svg` (links, buttons), drawn for this site
+  in the sky color. Set through `--cursor-default` / `--cursor-pointer` in `global.css`; use the variable
+  (not `cursor: pointer`) in components.
 - Preview dark mode in dev with `?scheme=dark`.
 
 ## Fixed (ask before changing)
