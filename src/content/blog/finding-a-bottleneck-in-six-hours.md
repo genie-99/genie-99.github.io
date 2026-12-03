@@ -2,7 +2,7 @@
 title: "Finding a bottleneck in six hours"
 description: "How I used an agents.md file to guide AI through a six-hour assignment: analyzing a company and finding its bottleneck."
 pubDate: 2026-12-03
-tags: [context-engineering]
+tags: [ai, agents, career]
 ---
 
 ## The assignment
