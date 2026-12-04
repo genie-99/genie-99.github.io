@@ -15,6 +15,8 @@ interface Props {
 	updatedDate?: Date;
 	heroImage?: ImageMetadata;
 	heroAlt?: string;
+	// A screenshot (project pages): framed, a little wider than the text, instead of full-bleed.
+	heroFramed?: boolean;
 	heroCredit?: string;
 	heroCreditUrl?: string;
 	heroSource?: string;
@@ -30,6 +32,7 @@ const {
 	updatedDate,
 	heroImage,
 	heroAlt,
+	heroFramed = false,
 	heroCredit,
 	heroCreditUrl,
 	heroSource,
@@ -72,6 +75,14 @@ const {
 				margin-left: calc(50% - 50vw + var(--frame-width));
 				border-radius: 0;
 			}
+			/* Framed: centered on the text column, up to 880px wide, with the card border. */
+			.hero.framed :global(img) {
+				width: min(880px, calc(100vw - 2 * var(--frame-width) - 2em));
+				margin-left: 50%;
+				transform: translateX(-50%);
+				border: 1px solid var(--border);
+				border-radius: var(--radius);
+			}
 			.hero figcaption {
 				margin-top: 0.5em;
 				color: var(--muted);
@@ -109,13 +120,13 @@ const {
 				</header>
 				{
 					heroImage && (
-						<figure class="hero">
+						<figure class:list={['hero', { framed: heroFramed }]}>
 							<Image
 								src={heroImage}
 								alt={heroAlt ?? ''}
 								width={Math.min(2400, heroImage.width)}
 								widths={[800, 1200, 1600, 2000, 2400, 3200]}
-								sizes="100vw"
+								sizes={heroFramed ? '(min-width: 940px) 880px, 100vw' : '100vw'}
 								priority
 							/>
 							{heroCredit && (

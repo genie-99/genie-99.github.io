@@ -132,7 +132,7 @@ function planImages(frontmatter, body, draftFile, collection, slug) {
 	const parts = body.split(CODE);
 	for (let i = 0; i < parts.length; i += 2) parts[i] = parts[i].replace(IMAGE, rewrite);
 
-	// heroImage: ../images/<file> (blog posts: the big photo under the title).
+	// heroImage: ../images/<file> (a blog cover photo or a project screenshot, shown under the title).
 	const newFrontmatter = frontmatter.replace(HERO_IMAGE, (_, key, value) => {
 		const src = value.trim().replace(/^(["'])(.*)\1$/, '$2');
 		if (!src) fail('heroImage is empty. Write heroImage: ../images/<file>, or delete the line.');

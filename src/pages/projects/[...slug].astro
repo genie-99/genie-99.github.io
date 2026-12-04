@@ -12,11 +12,20 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<'projects'>;
 
 const project = Astro.props;
-const { title, description, pubDate, stack, repo, demo } = project.data;
+const { title, description, pubDate, updatedDate, heroImage, heroAlt, stack, repo, demo } = project.data;
 const { Content } = await render(project);
 ---
 
-<BlogPost title={title} description={description} pubDate={pubDate} tags={stack}>
+<BlogPost
+	title={title}
+	description={description}
+	pubDate={pubDate}
+	updatedDate={updatedDate}
+	heroImage={heroImage}
+	heroAlt={heroAlt}
+	heroFramed
+	tags={stack}
+>
 	{
 		(repo || demo) && (
 			<p class="links">

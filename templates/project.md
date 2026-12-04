@@ -2,27 +2,35 @@
 title: {{title}}
 description: ""
 pubDate: {{date}}
+# stack: the two main tools at most, shown as tags.
 stack: []
 # repo: https://github.com/genie-99/...
 # demo: https://...
+# Optional screenshot under the title. Save it in drafts/images/, then remove the # marks.
+# heroImage: ../images/<file>.png
+# heroAlt: ""
 featured: false
 ---
 
-<!-- guide: Write for a recruiter with 60 seconds. Lead with the problem and the result. Guide comments are removed on publish. -->
+<!-- guide: /write-project fills this page from the project's code, commits, and notes.
+Open with one short paragraph: what it is, why I built it, where it stands. Guide comments are removed on publish. -->
 
-## Problem
+## What I built
 
-<!-- guide: Who had the problem, and why did it matter? -->
+<!-- guide: What it does now, and its key features. -->
 
-## Decisions and trade-offs
+## What I wanted to learn
 
-<!-- guide: 2-3 key decisions. What did you choose, what did you give up, and why? -->
+<!-- guide: The study or experiment goal. -->
 
-## Result
+## Bottlenecks and fixes
 
-<!-- guide: What works now? Numbers, screenshots, or a demo link.
-  Screenshot: save it in drafts/images/, then write ![What it shows](../images/<file>). -->
+<!-- guide: One ### per bottleneck: what was slow, broken, or hard → what changed → the result, with evidence. -->
 
 ## What I learned
 
-<!-- guide: What would you do differently next time? -->
+<!-- guide: Two to four concrete lessons. -->
+
+## Progress
+
+<!-- guide: Done, in progress, or paused. What's next. End with "Last updated: <date> (commit <hash>)." -->

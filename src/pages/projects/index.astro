@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
@@ -43,6 +44,21 @@ const projects = (await getCollection('projects')).sort(
 			.card p {
 				margin: 0 0 0.75em;
 			}
+			.shot {
+				display: block;
+				margin: 0.75em 0 0.9em;
+			}
+			.shot img {
+				display: block;
+				width: 100%;
+				height: auto;
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				transition: opacity 0.15s ease;
+			}
+			.shot:hover img {
+				opacity: 0.85;
+			}
 			.stack {
 				display: flex;
 				flex-wrap: wrap;
@@ -78,6 +94,18 @@ const projects = (await getCollection('projects')).sort(
 							<h2>
 								<a href={`/projects/${project.id}/`}>{project.data.title}</a>
 							</h2>
+							{project.data.heroImage && (
+								// Same link as the title, so it is hidden from keyboard and screen readers.
+								<a class="shot" href={`/projects/${project.id}/`} tabindex="-1" aria-hidden="true">
+									<Image
+										src={project.data.heroImage}
+										alt=""
+										width={Math.min(1240, project.data.heroImage.width)}
+										widths={[620, 940, 1240]}
+										sizes="(min-width: 720px) 620px, 100vw"
+									/>
+								</a>
+							)}
 							<p>{project.data.description}</p>
 							<ul class="stack">
 								{project.data.stack.map((item) => (
