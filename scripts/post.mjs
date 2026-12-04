@@ -79,10 +79,12 @@ function newDraft(type, title) {
 
 function emptySections(body) {
 	const lines = body.split('\n').map((l) => l.trim());
+	const level = (l) => /^#*/.exec(l)[0].length;
 	return lines.filter((line, i) => {
 		if (!line.startsWith('#')) return false;
 		const next = lines.slice(i + 1).find((l) => l !== '');
-		return next === undefined || next.startsWith('#');
+		// A section with only subsections (## then ###) is not empty.
+		return next === undefined || (next.startsWith('#') && level(next) <= level(line));
 	});
 }
 
