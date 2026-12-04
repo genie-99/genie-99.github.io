@@ -11,7 +11,8 @@ Follow the "Your role" rules in CLAUDE.md: never write or change the prose (the 
 1. **Pick the draft**: use `$ARGUMENTS`, without a leading `/` (`/drafts/x.md` means `drafts/x.md`).
    If it's empty, list the drafts (`ls -t drafts/*/*.md drafts/intro.md 2>/dev/null`) and ask me which one. Never pick one yourself.
    - `drafts/<blog|til|projects>/<slug>.md`: a post.
-   - `src/content/<blog|til|projects>/<slug>.md`: a post an earlier run already moved, then stopped. Skip step 3.
+   - `src/content/<blog|til|projects>/<slug>.md`: a post an earlier run already moved, then stopped, or a published
+     page that was edited (for example a project updated by `/write-project`). Skip step 3.
    - `drafts/intro.md`: the home page intro. Skip step 3, do step 4.
    - Anything else: stop and say which paths are accepted.
 
@@ -39,6 +40,8 @@ Follow the "Your role" rules in CLAUDE.md: never write or change the prose (the 
      or `src/consts.ts`. Never `git add -A`, `git add .`, or anything under `drafts/`.
    - Message by type, with `<title>` from the frontmatter:
      `Add TIL: <title>`, `Add post: <title>`, `Add project: <title>`, or `Update home page intro`.
+     If the file was already in git before this run (an edit, not a new page), use `Update` instead of `Add`,
+     for example `Update project: <title>`.
    - `git push origin main`.
 
 7. **Report**, in a few lines:

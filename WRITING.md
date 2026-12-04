@@ -31,4 +31,5 @@ Developers and hiring managers who skim. They decide in the first paragraph whet
 
 - **TIL**: what I learned → why it matters → a small example (3-5 sentences) → questions I still have.
 - **Blog**: context → problem → what I tried → what worked → what I'd do differently.
-- **Project**: problem → decisions and trade-offs → result → what I learned.
+- **Project** (written by `/write-project`): what I built → what I wanted to learn → bottlenecks and fixes →
+  what I learned → progress.

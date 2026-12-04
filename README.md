@@ -20,8 +20,17 @@ git add src/content src/assets && git commit -m "Add TIL: ..." && git push  # pu
 Images: save them in `drafts/images/` and link them as `![alt](../images/file.png)`.
 `npm run publish` copies them into `src/assets/<collection>/<slug>/` and fixes the links.
 A blog post's cover photo goes in the frontmatter as `heroImage: ../images/file.jpg` (see `templates/blog.md`).
+A project page takes a screenshot the same way (see `templates/project.md`).
 
 In Claude Code, `/publish drafts/til/what-i-learned-today.md` runs the last two steps, plus check and build.
+
+Two more Claude Code skills:
+
+- `/blog-outline <notes>`: a blog draft skeleton modeled on how [Lauren Tan](https://no.lol) structures her posts.
+  It builds the headings and a keyword outline; I write the sentences.
+- `/write-project <project folder>`: writes a project page from the project's code, commits, and notes
+  (what I built, what I wanted to learn, bottlenecks and fixes, what I learned, progress). Projects are
+  weekly experiments, and these pages are the one part of the site I don't write myself.
 
 ## Commands
 
