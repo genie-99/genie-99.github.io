@@ -141,31 +141,23 @@ The test still proves something: if a payment exists, the service uses it again.
 
 ## Spring test
 
-The Spring version starts the application and uses real repositories. Only the PortOne client and the webhook verifier are still mocks. In the code below, `-` marks what I removed and `+` marks what I added:
+The Spring version starts the application and uses real repositories. Only the PortOne client and the webhook verifier are still mocks:
 
-```diff
-+@SpringBootTest
-+@ActiveProfiles("test")
-+@Transactional
-+@RequiredArgsConstructor
-+@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
- class PaymentServiceTest {
--    OrderRepository orders = mock(OrderRepository.class);
--    PaymentRepository payments = mock(PaymentRepository.class);
--    UserRepository users = mock(UserRepository.class);
--    PaymentClient portOne = mock(PaymentClient.class);
--
--    PaymentService service = new PaymentService(
--            payments, orders, mock(PortOneWebhookVerifier.class),
--            users, portOne);
-+    private final PaymentService service;
-+    private final OrderRepository orders;
-+    private final PaymentRepository payments;
-+    private final UserRepository users;
-+
-+    @MockitoBean PaymentClient portOne;
-+    @MockitoBean PortOneWebhookVerifier webhookVerifier;
- }
+```java
+@SpringBootTest
+@ActiveProfiles("test")
+@Transactional
+@RequiredArgsConstructor
+@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
+class PaymentServiceTest {
+    private final PaymentService service;
+    private final OrderRepository orders;
+    private final PaymentRepository payments;
+    private final UserRepository users;
+
+    @MockitoBean PaymentClient portOne;
+    @MockitoBean PortOneWebhookVerifier webhookVerifier;
+}
 ```
 
 The `test` profile connects to a separate MySQL database, so the tests never touch my development data:
@@ -181,115 +173,77 @@ spring:
 
 The method that creates an order now saves real rows:
 
-```diff
--private void givenOrderExpiringAt(LocalDateTime expiresAt) {
--    OrderEntity order = OrderEntity.pending(
--            ORDER_NO, USER_ID, 20L, 30L, 1, 1_000, expiresAt);
--    // the database normally sets this ID
--    setField(order, "id", ORDER_ID);
--    when(orders.findLockedByOrderNoAndUserId(ORDER_NO, USER_ID))
--            .thenReturn(Optional.of(order));
-+private OrderEntity givenOrderExpiringAt(LocalDateTime expiresAt) {
-+    UserEntity buyer = users.save(UserEntity.create(
-+            "test@example.com", "encoded", "Hong Gildong",
-+            "Gildong", "01000001111"));
-+    return orders.save(OrderEntity.pending(
-+            ORDER_NO, buyer.getId(),
-+            20L, 30L, 1, 1_000, expiresAt));
- }
+```java
+private OrderEntity givenOrderExpiringAt(LocalDateTime expiresAt) {
+    UserEntity buyer = users.save(UserEntity.create(
+            "test@example.com", "encoded", "Hong Gildong",
+            "Gildong", "01000001111"));
+    return orders.save(OrderEntity.pending(
+            ORDER_NO, buyer.getId(),
+            20L, 30L, 1, 1_000, expiresAt));
+}
 ```
 
-This is how the first test changed:
+This is the first test as a Spring test:
 
-```diff
- @Test
- void preparingTwiceSavesOnePayment() {
--    givenOrderExpiringAt(LocalDateTime.now().plusHours(1));
--    when(users.findByIdAndDeletedFalse(USER_ID))
--            .thenReturn(Optional.of(buyer));
--    when(payments.findByOrderId(ORDER_ID))
--            .thenReturn(Optional.empty());
--    when(payments.save(any(PaymentEntity.class)))
--            .thenAnswer(call -> call.getArgument(0));
--
--    PreparePaymentResponse first =
--            service.prepare(ORDER_NO, USER_ID);
--
--    ArgumentCaptor<PaymentEntity> captor =
--            ArgumentCaptor.forClass(PaymentEntity.class);
--    verify(payments).save(captor.capture());
--    PaymentEntity saved = captor.getValue();
--
--    when(payments.findByOrderId(ORDER_ID))
--            .thenReturn(Optional.of(saved));
--    PreparePaymentResponse second =
--            service.prepare(ORDER_NO, USER_ID);
--
--    assertThat(second.paymentId()).isEqualTo(first.paymentId());
--    verify(payments, times(1)).save(any(PaymentEntity.class));
-+    OrderEntity order = givenOrderExpiringAt(
-+            LocalDateTime.now().plusHours(1));
-+    long countBefore = payments.count();
-+
-+    PreparePaymentResponse first = service.prepare(
-+            order.getOrderNo(), order.getUserId());
-+    PreparePaymentResponse second = service.prepare(
-+            order.getOrderNo(), order.getUserId());
-+
-+    assertThat(payments.count()).isEqualTo(countBefore + 1);
-+    assertThat(first.paymentId()).isEqualTo(second.paymentId());
- }
+```java
+@Test
+void preparingTwiceSavesOnePayment() {
+    OrderEntity order = givenOrderExpiringAt(
+            LocalDateTime.now().plusHours(1));
+    long countBefore = payments.count();
+
+    PreparePaymentResponse first = service.prepare(
+            order.getOrderNo(), order.getUserId());
+    PreparePaymentResponse second = service.prepare(
+            order.getOrderNo(), order.getUserId());
+
+    assertThat(payments.count()).isEqualTo(countBefore + 1);
+    assertThat(first.paymentId()).isEqualTo(second.paymentId());
+}
 ```
 
 Every `when(...)` line is gone. The second call finds the payment because the first call saved it in MySQL. `@Transactional` rolls back the data after each test.
 
 In the expired order test, I now check the database instead of the mock:
 
-```diff
- @Test
- void expiredOrderCannotBePaid() {
--    givenOrderExpiringAt(LocalDateTime.now().minusMinutes(1));
-+    OrderEntity order = givenOrderExpiringAt(
-+            LocalDateTime.now().minusHours(1));
+```java
+@Test
+void expiredOrderCannotBePaid() {
+    OrderEntity order = givenOrderExpiringAt(
+            LocalDateTime.now().minusHours(1));
 
-     ResponseStatusException error = assertThrows(
-             ResponseStatusException.class,
--            () -> service.prepare(ORDER_NO, USER_ID));
-+            () -> service.prepare(
-+                    order.getOrderNo(), order.getUserId()));
+    ResponseStatusException error = assertThrows(
+            ResponseStatusException.class,
+            () -> service.prepare(
+                    order.getOrderNo(), order.getUserId()));
 
-     assertThat(error.getStatusCode())
-             .isEqualTo(HttpStatus.CONFLICT);
--    verifyNoInteractions(payments);
-+    assertThat(payments.findByOrderId(order.getId())).isEmpty();
- }
+    assertThat(error.getStatusCode())
+            .isEqualTo(HttpStatus.CONFLICT);
+    assertThat(payments.findByOrderId(order.getId())).isEmpty();
+}
 ```
 
 In the third test, the payment is a saved row, not a value from a mock:
 
-```diff
- @Test
- void anotherUsersPaymentReturns404() {
--    PaymentEntity payment = PaymentEntity.ready(
--            "payment-1", ORDER_ID, USER_ID, 1_000);
--    when(payments.findByPaymentId("payment-1"))
--            .thenReturn(Optional.of(payment));
-+    OrderEntity order = givenOrderExpiringAt(
-+            LocalDateTime.now().plusHours(1));
-+    PaymentEntity payment = payments.save(
-+            PaymentEntity.ready("payment-1", order.getId(),
-+                    order.getUserId(), 1_000));
+```java
+@Test
+void anotherUsersPaymentReturns404() {
+    OrderEntity order = givenOrderExpiringAt(
+            LocalDateTime.now().plusHours(1));
+    PaymentEntity payment = payments.save(
+            PaymentEntity.ready("payment-1", order.getId(),
+                    order.getUserId(), 1_000));
 
-     ResponseStatusException error = assertThrows(
-             ResponseStatusException.class,
--            () -> service.complete("payment-1", 2L));
-+            () -> service.complete(payment.getPaymentId(),
-+                    payment.getUserId() + 1L));
+    ResponseStatusException error = assertThrows(
+            ResponseStatusException.class,
+            () -> service.complete(payment.getPaymentId(),
+                    payment.getUserId() + 1L));
 
-     assertThat(error.getStatusCode())
-             .isEqualTo(HttpStatus.NOT_FOUND);
-     verifyNoInteractions(portOne);
- }
+    assertThat(error.getStatusCode())
+            .isEqualTo(HttpStatus.NOT_FOUND);
+    verifyNoInteractions(portOne);
+}
 ```
 
 ## API test
@@ -326,24 +280,13 @@ The rollback from the Spring test does not work here. The server handles each re
 
 The test class itself became smaller:
 
-```diff
--@SpringBootTest
--@ActiveProfiles("test")
--@Transactional
--@RequiredArgsConstructor
--@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
--class PaymentServiceTest {
--    private final PaymentService service;
--    private final OrderRepository orders;
--    private final PaymentRepository payments;
--    private final UserRepository users;
-+class PaymentApiTest extends ApiTest {
-+    @Autowired OrderRepository orders;
-+    @Autowired PaymentRepository payments;
+```java
+class PaymentApiTest extends ApiTest {
+    @Autowired OrderRepository orders;
+    @Autowired PaymentRepository payments;
 
-     @MockitoBean PaymentClient portOne;
--    @MockitoBean PortOneWebhookVerifier webhookVerifier;
- }
+    @MockitoBean PaymentClient portOne;
+}
 ```
 
 This method sends the request:
@@ -361,86 +304,56 @@ private ValidatableResponse prepare(OrderEntity order) {
 
 With it, the expired order test becomes short:
 
-```diff
- @Test
- void expiredOrderCannotBePaid() {
-     OrderEntity order = givenOrderExpiringAt(
-             LocalDateTime.now().minusHours(1));
+```java
+@Test
+void expiredOrderCannotBePaid() {
+    OrderEntity order = givenOrderExpiringAt(
+            LocalDateTime.now().minusHours(1));
 
--    ResponseStatusException error = assertThrows(
--            ResponseStatusException.class,
--            () -> service.prepare(
--                    order.getOrderNo(), order.getUserId()));
--
--    assertThat(error.getStatusCode())
--            .isEqualTo(HttpStatus.CONFLICT);
--    assertThat(payments.findByOrderId(order.getId())).isEmpty();
-+    prepare(order).statusCode(409);
-+
-+    assertThat(payments.count()).isZero();
- }
+    prepare(order).statusCode(409);
+
+    assertThat(payments.count()).isZero();
+}
 ```
 
 In the first two versions, this test checked for a Java exception. Here it checks the 409 response that the browser would receive. The request also goes through the URL, the JSON body, and the login token.
 
 The first test now reads the payment ID from the JSON response:
 
-```diff
- @Test
- void preparingTwiceSavesOnePayment() {
-     OrderEntity order = givenOrderExpiringAt(
-             LocalDateTime.now().plusHours(1));
--    long countBefore = payments.count();
--
--    PreparePaymentResponse first = service.prepare(
--            order.getOrderNo(), order.getUserId());
--    PreparePaymentResponse second = service.prepare(
--            order.getOrderNo(), order.getUserId());
--
--    assertThat(payments.count()).isEqualTo(countBefore + 1);
--    assertThat(first.paymentId()).isEqualTo(second.paymentId());
-+
-+    String first = prepare(order).statusCode(200)
-+            .extract().path("data.paymentId");
-+    String second = prepare(order).statusCode(200)
-+            .extract().path("data.paymentId");
-+
-+    assertThat(first).isNotBlank().isEqualTo(second);
-+    assertThat(payments.findAll()).singleElement();
- }
+```java
+@Test
+void preparingTwiceSavesOnePayment() {
+    OrderEntity order = givenOrderExpiringAt(
+            LocalDateTime.now().plusHours(1));
+
+    String first = prepare(order).statusCode(200)
+            .extract().path("data.paymentId");
+    String second = prepare(order).statusCode(200)
+            .extract().path("data.paymentId");
+
+    assertThat(first).isNotBlank().isEqualTo(second);
+    assertThat(payments.findAll()).singleElement();
+}
 ```
 
 The third test sends a request as user 1 for a payment that belongs to user 999:
 
-```diff
- @Test
- void anotherUsersPaymentReturns404() {
--    OrderEntity order = givenOrderExpiringAt(
--            LocalDateTime.now().plusHours(1));
--    PaymentEntity payment = payments.save(
--            PaymentEntity.ready("payment-1", order.getId(),
--                    order.getUserId(), 1_000));
--
--    ResponseStatusException error = assertThrows(
--            ResponseStatusException.class,
--            () -> service.complete(payment.getPaymentId(),
--                    payment.getUserId() + 1L));
--
--    assertThat(error.getStatusCode())
--            .isEqualTo(HttpStatus.NOT_FOUND);
-+    // user 999's payment
-+    payments.save(
-+            PaymentEntity.ready("payment-1", 10L, 999L, 1_000));
-+
-+    loginRequest()
-+            .body("""
-+                    {"paymentId": "payment-1"}
-+                    """)
-+            .when().post("/api/v1/payments/complete")
-+            .then().statusCode(404);
-+
-     verifyNoInteractions(portOne);
- }
+```java
+@Test
+void anotherUsersPaymentReturns404() {
+    // user 999's payment
+    payments.save(
+            PaymentEntity.ready("payment-1", 10L, 999L, 1_000));
+
+    loginRequest()
+            .body("""
+                    {"paymentId": "payment-1"}
+                    """)
+            .when().post("/api/v1/payments/complete")
+            .then().statusCode(404);
+
+    verifyNoInteractions(portOne);
+}
 ```
 
 ## Three tests side by side
