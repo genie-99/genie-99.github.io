@@ -1,6 +1,6 @@
 ---
 title: "Web application test from POJO to API"
-description: "I wrote the same three payment tests as POJO, Spring, and API tests. Each version proved something the last one could not."
+description: "How to write a test in three steps, from POJO to Spring to API, and what each step proves."
 pubDate: 2026-12-08
 tags: [payments]
 heroImage: ../../assets/blog/web-application-test-from-pojo-to-api/zero-take-_0FRGiJdZY8-unsplash.jpg
@@ -11,23 +11,27 @@ heroSource: "Unsplash"
 heroSourceUrl: "https://unsplash.com/photos/_0FRGiJdZY8"
 ---
 
-I wrote the same three payment tests in three ways: first as POJO tests, then as Spring tests, and finally as API tests. Each version replaced some fake parts with real ones. The most useful lesson was that my POJO test passed partly because the test itself supplied the answer.
+You can build a web application test in three steps: a POJO test, a Spring test, and an API test. Each step replaces some fake parts with real ones, so each test proves something the last one could not. This post shows how to write all three.
 
-## Payment tests in my project
+## The example
 
-My team project, Kift, sells a gift coupon for 1,000 won, and PortOne handles the payments. I compared architectures for this code in [an earlier post](/blog/four-code-architectures-one-payment/). Since then, I have moved the payment code to [hexagonal architecture](/til/what-hexagonal-architecture-is/).
-
-The three tests check these rules:
+The example is the payment code from my team project, [Kift](/blog/four-code-architectures-one-payment/). It uses PortOne, an outside payment service. I wrote the same three tests at every step:
 
 1. If a user prepares the same payment twice, the server saves it only once.
 2. A user cannot pay for an expired order.
-3. A user cannot complete another user's payment. The server returns 404.
+3. A user cannot complete another user's payment.
 
-The code below is shortened, and I translated the test names from Korean.
+The code is shortened, and I translated the test names from Korean.
 
-## POJO test
+## Step 1: POJO test
 
-POJO means "plain old Java object". In a POJO test, I create the service with `new`. Spring does not start, and there is no database. Mockito mocks replace everything around the service:
+POJO means "plain old Java object". A POJO test runs without Spring and without a database. Use it to check the rules inside one class.
+
+1. Replace everything around the class with mocks.
+2. Create the class yourself with `new`.
+3. Tell the mocks what to return, call the method, and check the result.
+
+The mocks and the service look like this:
 
 ```java
 class PaymentServiceTest {
@@ -42,7 +46,20 @@ class PaymentServiceTest {
 }
 ```
 
-This is the first test. It prepares the same payment twice:
+Most tests need some data first. This method creates an order and tells the mock to return it:
+
+```java
+private void givenOrderExpiringAt(LocalDateTime expiresAt) {
+    OrderEntity order = OrderEntity.pending(
+            ORDER_NO, USER_ID, 20L, 30L, 1, 1_000, expiresAt);
+    // the database normally sets this ID
+    setField(order, "id", ORDER_ID);
+    when(orders.findLockedByOrderNoAndUserId(ORDER_NO, USER_ID))
+            .thenReturn(Optional.of(order));
+}
+```
+
+The first test prepares the same payment twice:
 
 ```java
 @Test
@@ -73,9 +90,7 @@ void preparingTwiceSavesOnePayment() {
 }
 ```
 
-The whole class runs in about half a second, so I can run it after every small change. It works well for rules such as "an expired order cannot be paid".
-
-The second test checks an expired order:
+The second test expects an exception, because the order has expired:
 
 ```java
 @Test
@@ -92,7 +107,7 @@ void expiredOrderCannotBePaid() {
 }
 ```
 
-The third test sends a request from another user:
+The third test calls the method with another user's ID:
 
 ```java
 @Test
@@ -112,22 +127,9 @@ void anotherUsersPaymentReturns404() {
 }
 ```
 
-The first two tests use this method to create an order:
-
-```java
-private void givenOrderExpiringAt(LocalDateTime expiresAt) {
-    OrderEntity order = OrderEntity.pending(
-            ORDER_NO, USER_ID, 20L, 30L, 1, 1_000, expiresAt);
-    // the database normally sets this ID
-    setField(order, "id", ORDER_ID);
-    when(orders.findLockedByOrderNoAndUserId(ORDER_NO, USER_ID))
-            .thenReturn(Optional.of(order));
-}
-```
-
 ## What the POJO test can't prove
 
-Look at this part of the test again:
+Look at this part of the first test again:
 
 ```java
 // The test says: "the second request finds the first payment"
@@ -135,13 +137,20 @@ when(payments.findByOrderId(ORDER_ID))
         .thenReturn(Optional.of(saved));
 ```
 
-The second request has to find the payment that the first request saved. In this test, no database finds it. I told the mock to return it.
+The second call has to find the payment that the first call saved. In this test, no database finds it. I told the mock to return it.
 
-The test still proves something: if a payment exists, the service uses it again. However, it does not prove that the payment was saved or that the query can find it. For that, I needed a real database.
+The test still proves something: if a payment exists, the service uses it again. However, it does not prove that the payment was saved or that the query can find it. For that, you need a real database.
 
-## Spring test
+## Step 2: Spring test
 
-The Spring version starts the application and uses real repositories. Only the PortOne client and the webhook verifier are still mocks:
+A Spring test starts the application and uses a real database. Use it to check that your classes, queries, and tables work together.
+
+1. Add `@SpringBootTest` and let Spring create the service.
+2. Connect to a separate test database.
+3. Replace each `when(...)` with real saved data.
+4. Keep mocks only for outside services.
+
+The test class changes first:
 
 ```java
 @SpringBootTest
@@ -160,7 +169,7 @@ class PaymentServiceTest {
 }
 ```
 
-The `test` profile connects to a separate MySQL database, so the tests never touch my development data:
+`@Transactional` rolls back the data after each test. The `test` profile points to a separate MySQL database, so the tests never touch the development data:
 
 ```yaml
 spring:
@@ -184,7 +193,7 @@ private OrderEntity givenOrderExpiringAt(LocalDateTime expiresAt) {
 }
 ```
 
-This is the first test as a Spring test:
+The first test no longer needs `when(...)`. The second call finds the payment because the first call saved it in MySQL:
 
 ```java
 @Test
@@ -203,9 +212,7 @@ void preparingTwiceSavesOnePayment() {
 }
 ```
 
-Every `when(...)` line is gone. The second call finds the payment because the first call saved it in MySQL. `@Transactional` rolls back the data after each test.
-
-In the expired order test, I now check the database instead of the mock:
+The second test checks the database instead of the mock:
 
 ```java
 @Test
@@ -224,7 +231,7 @@ void expiredOrderCannotBePaid() {
 }
 ```
 
-In the third test, the payment is a saved row, not a value from a mock:
+In the third test, the payment is a saved row:
 
 ```java
 @Test
@@ -246,9 +253,16 @@ void anotherUsersPaymentReturns404() {
 }
 ```
 
-## API test
+## Step 3: API test
 
-The Spring test still calls a Java method. A real user sends an HTTP request, so the last version does the same with REST Assured. All API tests share this parent class:
+A Spring test still calls a Java method, but a real user sends an HTTP request. An API test does the same. Use it to check the URL, the JSON, the login, and the status code.
+
+1. Start the server on a random port.
+2. Clean the database before each test.
+3. Send a real request with a login token.
+4. Check the response, and then check the database.
+
+A shared parent class starts the server, cleans the database, and prepares the login token:
 
 ```java
 @SpringBootTest(
@@ -268,7 +282,7 @@ public class ApiTest {
 
     protected RequestSpecification loginRequest() {
         String token = jwtUtil.createAccessToken(
-                "user1@gmail.com", "Kim", "user1", "USER");
+                "user1@example.com", "Kim", "user1", "USER");
         return RestAssured.given()
                 .header("Authorization", "Bearer " + token)
                 .contentType(ContentType.JSON);
@@ -276,9 +290,9 @@ public class ApiTest {
 }
 ```
 
-The rollback from the Spring test does not work here. The server handles each request in its own thread and its own transaction. Instead, `DatabaseCleanup` empties the order and payment tables before each test.
+The rollback from the Spring test does not work here, because the server handles each request in its own thread and its own transaction. That is why `DatabaseCleanup` empties the tables.
 
-The test class itself became smaller:
+Now the test class itself is small:
 
 ```java
 class PaymentApiTest extends ApiTest {
@@ -302,23 +316,7 @@ private ValidatableResponse prepare(OrderEntity order) {
 }
 ```
 
-With it, the expired order test becomes short:
-
-```java
-@Test
-void expiredOrderCannotBePaid() {
-    OrderEntity order = givenOrderExpiringAt(
-            LocalDateTime.now().minusHours(1));
-
-    prepare(order).statusCode(409);
-
-    assertThat(payments.count()).isZero();
-}
-```
-
-In the first two versions, this test checked for a Java exception. Here it checks the 409 response that the browser would receive. The request also goes through the URL, the JSON body, and the login token.
-
-The first test now reads the payment ID from the JSON response:
+The first test reads the payment ID from the JSON response:
 
 ```java
 @Test
@@ -336,7 +334,21 @@ void preparingTwiceSavesOnePayment() {
 }
 ```
 
-The third test sends a request as user 1 for a payment that belongs to user 999:
+The second test checked for a Java exception before. Now it checks the 409 response that the browser would receive:
+
+```java
+@Test
+void expiredOrderCannotBePaid() {
+    OrderEntity order = givenOrderExpiringAt(
+            LocalDateTime.now().minusHours(1));
+
+    prepare(order).statusCode(409);
+
+    assertThat(payments.count()).isZero();
+}
+```
+
+The third test logs in as user 1 and tries to complete a payment that belongs to user 999:
 
 ```java
 @Test
@@ -358,51 +370,23 @@ void anotherUsersPaymentReturns404() {
 
 ## Three tests side by side
 
-| Test | Real parts | Fake parts | Time for 3 tests |
+| Test | Use it to check | Still fake | Time for 3 tests |
 |---|---|---|---|
-| POJO | `PaymentService`, entities | Repositories, PortOne, webhook verifier | 0.55 s |
-| Spring | + Spring beans, MySQL | PortOne, webhook verifier | 4.0 s |
-| API | + HTTP, login token, JSON | PortOne | 3.8 s |
+| POJO | Rules inside one class | Everything around the class | 0.55 s |
+| Spring | Saving and finding data | Outside services | 4.0 s |
+| API | The whole request and response | Outside services | 3.8 s |
 
 Each time is the median of three runs on my MacBook. The API tests were not slower than the Spring tests, because both spend most of their time starting Spring.
 
+When I moved to the next step, I replaced the old tests. Next time I will keep the POJO tests, because they are fast and they check the rules directly.
+
 ## Is this TDD?
 
-I was told that moving from POJO to Spring to API tests is a way of doing test-driven development (TDD). My commits show a different order:
+I was told that this order is a way of doing test-driven development (TDD). The order alone is not TDD. In TDD, you write a failing test first, then the code that makes it pass, and then you clean up. I wrote the payment code before these tests, so mine was not TDD.
 
-```text
-Dec 2  a068f93  PaymentService
-Dec 6  3948dc2  POJO tests
-Dec 6  8352c36  Spring tests
-Dec 8  b82d0b2  API tests
-```
-
-In TDD, I would write a failing test first, then the code that makes it pass, and then clean up. I wrote `PaymentService` four days before its first test, so this was not TDD.
-
-The two ideas answer different questions. TDD is about when I write a test. POJO, Spring, and API are about how much of the application a test covers. They work well together: I can start with a failing POJO test and then widen the scope.
-
-## What I'd do differently
-
-**I would keep the POJO tests.** Each new version replaced the old one, so the fast tests are gone. The three types prove different things, and the payment rules should have fast tests.
-
-**I would test the riskiest code first.** This part of `PaymentService` decides whether a user gets a coupon or a refund, and it has no tests yet:
-
-```java
-if (paid.amount() != payment.getAmount()) {
-    refund(payment, paid, "Wrong amount");
-    return;
-}
-if (paid.paidAt().isAfter(expiredAt)) {
-    refund(payment, paid, "Paid too late");
-    return;
-}
-payment.markPaid(paid.transactionId());
-order.markPaid();
-```
-
-A wrong amount and a late payment are both simple to create with a mock. My next step is to write those two POJO tests.
+TDD is about when you write a test. POJO, Spring, and API are about how much of the application a test covers. You can combine them: start with a failing POJO test, make it pass, and then move on to the Spring and API tests.
 
 ## Questions I still have
 
-- How can I test that our database and PortOne always agree, for example when a refund succeeds but our server fails before saving it?
+- How can I test that my database and an outside payment service always agree?
 - When a POJO test and an API test check the same rule, should I keep both?
