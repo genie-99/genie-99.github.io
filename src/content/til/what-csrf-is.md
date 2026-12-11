@@ -1,7 +1,7 @@
 ---
 title: "What CSRF is"
 pubDate: 2026-12-11
-tags: [web]
+tags: [cs]
 ---
 
 CSRF (Cross-Site Request Forgery) works like this:
