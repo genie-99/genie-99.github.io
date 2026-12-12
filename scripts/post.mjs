@@ -170,6 +170,11 @@ function publish(input) {
 
 	const hasText = cleanBody.split('\n').some((l) => l.trim() && !l.trim().startsWith('#'));
 	if (!hasText) fail('The draft has no text yet, only headings and guide comments.');
+	// /draft-write leaves [TODO: ...] lines for what only the author knows.
+	const todos = cleanBody.split('\n').filter((l) => l.includes('[TODO'));
+	if (todos.length) {
+		fail(`Fill in or delete ${todos.length} [TODO] line(s) first:\n  ${todos.map((l) => l.trim()).join('\n  ')}`);
+	}
 	if (/^title:\s*(""|'')?\s*$/m.test(frontmatter)) fail('Fill in the title.');
 	if (NEEDS_DESCRIPTION.has(collection) && /^description:\s*(""|'')?\s*$/m.test(frontmatter)) {
 		fail('Fill in the description: one sentence shown in lists and search results.');

@@ -27,7 +27,8 @@ Project pages are the exception (see below).
 - Outlines are bullet fragments (keywords, 8 words max each), never full sentences.
 - Don't write, rewrite, or "polish" post prose, in chat or in files, even partially,
   unless I explicitly override this rule for a specific piece. The one standing exception
-  is `/review-english`.
+  is `/review-english`. Typing `/draft-write <draft>` is an explicit override for that one blog draft:
+  it writes the post from its outline and leaves what only I know as `[TODO]` lines for me to fill.
 - English corrections go through `/review-english`: it fixes errors and awkward phrasing in
   the draft itself, with the smallest change that works, and lists every change in chat.
   It keeps my wording, meaning, and structure, and never adds content.
@@ -48,6 +49,9 @@ Project pages are the exception (see below).
   and its images, push to `main`. With `drafts/intro.md`, copies the intro into `AUTHOR.intro` instead.
 - `/blog-outline <notes>` (skill): a blog draft skeleton modeled on Lauren Tan's posts (headings, guide
   comments, keyword outline). Records new no.lol posts first. Never writes prose.
+- `/draft-write <drafts/blog/slug.md>` (skill): writes the prose of a blog draft from its `/blog-outline`
+  skeleton. Uses only the outline, my notes, the project records, and official docs. Saves the outline in
+  `drafts/.review-backup/` first. `npm run publish` refuses a draft that still has `[TODO` lines.
 - `/write-project <project folder or GitHub URL>` (skill): writes a new project page in `drafts/projects/`,
   or adds new progress to a published one.
 - `npm run check && npm run build`: run after every change (build also validates frontmatter)
@@ -56,6 +60,7 @@ Project pages are the exception (see below).
 
 1. `npm run new` (or `/blog-outline <notes>` for a blog post), then I write the draft myself: what I
    learned today, plus the questions I still have (a TIL can be 3-5 sentences and 1-3 questions).
+   Or, for a blog post: `/blog-outline <notes>` → `/draft-write <draft>` → I fill the `[TODO]` lines myself.
 2. `/review-english <draft>`: fixes the English in the draft (the original is saved in
    `drafts/.review-backup/`) and lists each change. I read the changes and undo what I disagree with.
 3. `/publish <draft path>`: move, check, build, commit, push to `main` (push = deploy).
@@ -87,7 +92,7 @@ project to add new progress; it continues from the commit named in the page's "P
 - `scripts/post.mjs`: the `new` and `publish` commands.
 - `.claude/skills/`: `review-english` (fixes the English in a draft), `publish` (publish + deploy),
   `blog-outline` (blog skeletons; `lauren-tan.md` is its record of how her posts are built, `lauren.mjs`
-  reads no.lol), and `write-project` (project pages). `review-english` runs on Sonnet (`model: sonnet`). That may not apply in auto or plan mode;
+  reads no.lol), `draft-write` (blog prose from an outline, by explicit override), and `write-project` (project pages). `review-english` runs on Sonnet (`model: sonnet`). That may not apply in auto or plan mode;
   there, use `claude -p --model sonnet "/review-english <draft>"`.
 - RSS (`/rss.xml`) includes blog posts and TILs.
 
@@ -127,8 +132,9 @@ Clean, with one soft pastel accent ("sky", taken from the avatar background).
 
 - Astro APIs change between major versions (this repo is on Astro 7). Check current
   docs (Context7 `/withastro/docs`) before using one.
-- Pages stay static (no client-side JS) unless a feature needs it. The only exception so far is the
-  theme toggle: an inline script in `BaseHead.astro` (applies the theme before paint) and one in `Header.astro`.
+- Pages stay static (no client-side JS) unless a feature needs it. The exceptions so far: the
+  theme toggle (an inline script in `BaseHead.astro` applies the theme before paint, and one in `Header.astro`),
+  and Google Analytics (`G-EX73Q8PM54`, in `BaseHead.astro`, production builds only).
 - Empty collections print `[glob-loader] No files found` warnings. That's expected, not an error.
 
 ## Conventions

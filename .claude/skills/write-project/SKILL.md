@@ -26,6 +26,7 @@ a speedup, or a lesson. If the evidence doesn't show it, leave it out or list it
    - Stack: `package.json`, `build.gradle`, `pyproject.toml`, `requirements.txt`, and so on.
    - History: `git -C <dir> log --reverse --date=short --format='%h %ad %s'`. In update mode, only the commits after
      the one named in the page's "Progress" section. Commit messages may be in Korean: translate them.
+     Translate Korean in quoted code, prompts, or messages too, and never tell the reader it was translated.
    - Bottleneck signals: reverts, several fixes to the same area, `fix`/`perf`/`refactor` commits, failing then
      passing tests, TODO/FIXME, notes about errors. Open the key commits with `git -C <dir> show --stat <hash>`
      and read the diff where it explains the fix.

@@ -23,7 +23,7 @@ Follow the "Your role" rules in CLAUDE.md: never write or change the prose (the 
    moves the file into `src/content/<collection>/`, and copies the images it links to
    (`![alt](../images/<file>)`, and `heroImage:` in the frontmatter) into `src/assets/<collection>/<slug>/`,
    rewriting the links.
-   If it fails (missing title or description, no text yet, image not found, ...), stop and show the message.
+   If it fails (missing title or description, no text yet, `[TODO]` lines left, image not found, ...), stop and show the message.
    Don't fill anything in for me, alt text included.
 
 4. **Intro: copy it**: take the text of `drafts/intro.md` without the guide comment.
