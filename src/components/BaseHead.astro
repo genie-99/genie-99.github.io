@@ -56,6 +56,23 @@ const ogImage = image && (await getImage({ src: image, width: 1200, height: 630,
 <!-- Twitter -->
 <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
 
+{
+	import.meta.env.PROD && (
+		<>
+			{/* Google Analytics, in the live site only, so local visits are not counted. */}
+			<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-EX73Q8PM54"></script>
+			<script is:inline>
+				window.dataLayer = window.dataLayer || [];
+				function gtag() {
+					dataLayer.push(arguments);
+				}
+				gtag('js', new Date());
+				gtag('config', 'G-EX73Q8PM54');
+			</script>
+		</>
+	)
+}
+
 <script is:inline>
 	// Theme: apply the visitor's saved choice (from the header toggle) before the page paints,
 	// so there is no flash. Without a saved choice, follow the OS, also when it changes.
