@@ -11,4 +11,5 @@ export const AUTHOR = {
 		"Hi there! I want to become a software engineer! I studied bio-engineering. I'm interested in software development, especially for the web, and in AI-native development with ai agents. I write about Learning English, Java, AI, AI Agent, AGENTIC ENGINEERING and more. Welcome!",
 	],
 	github: 'https://github.com/genie-99',
+	email: 'dltkdwls0905@gmail.com',
 };
