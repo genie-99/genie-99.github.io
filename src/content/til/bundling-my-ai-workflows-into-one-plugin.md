@@ -1,7 +1,7 @@
 ---
 title: "Bundling my AI workflows into one plugin"
 pubDate: 2026-12-07
-tags: [claude-code, ai]
+tags: [claude-code]
 ---
 
 Today I learned how to bundle all the workflows I have learned into one plugin.

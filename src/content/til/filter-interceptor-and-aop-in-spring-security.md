@@ -1,7 +1,7 @@
 ---
 title: "Filter, interceptor, and AOP in Spring Security"
 pubDate: 2026-12-04
-tags: [spring-security, java, backend]
+tags: [spring-security]
 ---
 
 Today I studied Spring Security. It works like a filter: when a request for a URL reaches the Tomcat server, Spring Security runs before the request reaches the controller.

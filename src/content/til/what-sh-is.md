@@ -1,7 +1,7 @@
 ---
 title: "What sh is"
 pubDate: 2026-12-06
-tags: [shell, java]
+tags: [shell]
 ---
 
 A shell is a language we can use to control the OS.

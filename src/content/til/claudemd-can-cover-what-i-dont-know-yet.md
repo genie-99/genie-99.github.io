@@ -1,7 +1,7 @@
 ---
 title: "CLAUDE.md can cover what I don't know yet"
 pubDate: 2026-12-02
-tags: [claude-code, astro]
+tags: [claude-code]
 ---
 
 I built this site with Astro, a web framework, before I really knew Astro. My `CLAUDE.md` filled part of that gap by telling Claude Code what I could not check myself. Claude's training data can be older than the current Astro release, and Astro APIs change between major versions. So the "Gotchas" section asks Claude to read the current docs through Context7, a tool that fetches up-to-date library documentation:

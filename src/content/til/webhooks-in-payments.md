@@ -1,7 +1,7 @@
 ---
 title: "What are webhooks in payments"
 pubDate: 2026-12-03
-tags: [payments, webhooks, backend]
+tags: [payments]
 ---
 
 In my project, how do we know that the payment is done?
