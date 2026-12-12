@@ -29,9 +29,10 @@ Project pages are the exception (see below).
   unless I explicitly override this rule for a specific piece. The one standing exception
   is `/review-english`. Typing `/draft-write <draft>` is an explicit override for that one blog draft:
   it writes the post from its outline and leaves what only I know as `[TODO]` lines for me to fill.
-- English corrections go through `/review-english`: it fixes errors and awkward phrasing in
-  the draft itself, with the smallest change that works, and lists every change in chat.
-  It keeps my wording, meaning, and structure, and never adds content.
+- English corrections go through `/review-english`: it rewrites the draft itself into clear English.
+  It reads the context like the writer would, rewrites unclear or wrong sentences into what I meant
+  (marked "guess" or "fact"), and lists every change in chat. It keeps my ideas, paragraph order,
+  and sections, and never adds content.
 - Project pages are written by you, in English, through `/write-project`. My projects are experiments plus
   study, one a day or a week, and I read the pages to learn English. Every claim comes from the project's
   own records (code, commits, docs, my notes); never invent numbers, results, or lessons.
