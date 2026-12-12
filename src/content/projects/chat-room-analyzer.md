@@ -48,7 +48,7 @@ people. The page and the skill now import the same functions.
 
 The same commit added a TDD guard: a Bash hook that runs before Claude writes or edits a file. It skips tests,
 config files, types, and Next.js framework files. For other source files, it looks for a matching test in three
-places. If it finds none, it blocks the edit (message translated from Korean):
+places. If it finds none, it blocks the edit:
 
 ```bash
 if [ "$TEST_FOUND" = false ]; then
@@ -73,7 +73,7 @@ these steps and judged each output again.
 In [commit 6f3a79d](https://github.com/genie-99/demo-project/commit/6f3a79d), I moved them into `scripts/dev.sh`,
 with four commands: `start`, `mock`, `status`, and `stop`. It reuses a running server, but refuses one in the other
 mode, so a mock server never answers a real test. It also saves the mode and process ID to a state file
-(shortened, messages translated):
+(shortened):
 
 ```bash
 if is_up; then

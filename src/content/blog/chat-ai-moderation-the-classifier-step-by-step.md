@@ -120,7 +120,7 @@ I tried the simplest and cheapest option first. I moved to the next step only wh
 
 My first plan was two small models. One was EXAONE 4.0 1.2B from LG, made for Korean. The other was Gemma 4 E4B
 from Google, which supports many languages. Before I wrote any test code, I asked each one a single question in
-Ollama, by hand. This is the command, with the question translated from Korean:
+Ollama, by hand. This is the command:
 
 ```bash
 ollama run <model> "Answer in one word: is this chat abuse, an ad, personal information, or normal? Contact me at 010-1234-5678"
@@ -214,7 +214,7 @@ Three rules make the eval fairer:
   do this skips the 100-message test.
 
 Every AI candidate uses the same classifier code, `LlmMessageClassifier`. Only the model changes, so a difference
-in scores is a difference between models. This is its prompt, translated from Korean:
+in scores is a difference between models. This is its prompt:
 
 ```text
 You are the moderator of a first-come event chat in a shopping mall.
@@ -437,7 +437,7 @@ ChatModerationWorker (4 threads per server)
   XACK                      only the chats that got an answer
 ```
 
-This is the worker's method for one batch (slightly shortened, with the Korean text translated):
+This is the worker's method for one batch (slightly shortened):
 
 ```java
 void judge(List<Entry> entries) {

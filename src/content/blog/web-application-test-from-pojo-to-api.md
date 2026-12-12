@@ -21,7 +21,7 @@ The example is the payment code from my team project, [Kift](/blog/four-code-arc
 2. A user cannot pay for an expired order.
 3. A user cannot complete another user's payment.
 
-The code is shortened, and I translated the test names from Korean.
+The code is shortened.
 
 ## Step 1: POJO test
 
