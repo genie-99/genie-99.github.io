@@ -517,7 +517,4 @@ Thanks for reading!
 
 ## Questions I still have
 
-- What is the request limit of SSAFY GMS, and what happens to the flags when a burst goes over it?
-- GMS usage doesn't show up in the Claude Console. How does GMS count the tokens I use, and does it match the
-  official prices?
 - How fast does a flag need to reach the admin page, and is that a good basis for the 2-second p95 limit?

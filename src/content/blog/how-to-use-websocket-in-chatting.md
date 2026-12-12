@@ -261,4 +261,6 @@ Thanks for reading. If you have run WebSocket chat on more than one server, I wo
 
 ## Questions I still have
 
-1. When a message is saved but no server receives it, should I remove it from the history or publish it again?
+1. Does CORS apply to WebSocket, or does the server only check the `Origin` header?
+2. The chat server rejects the KIFT front end's origin (`localhost:5173`) with a `403`. Should I allow that origin on the endpoint, or put both behind one origin with a proxy?
+3. When a message is saved but no server receives it, should I remove it from the history or publish it again?
