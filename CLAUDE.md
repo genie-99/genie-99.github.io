@@ -49,7 +49,7 @@ Project pages are the exception (see below).
 - `/publish <draft path>` (Claude Code skill): `npm run publish`, check, build, commit that file
   and its images, push to `main`. With `drafts/intro.md`, copies the intro into `AUTHOR.intro` instead.
 - `/blog-outline <notes>` (skill): a blog draft skeleton modeled on Lauren Tan's posts (headings, guide
-  comments, keyword outline). Records new no.lol posts first. Never writes prose.
+  comments, keyword outline) from its record in `lauren-tan.md`. Never writes prose.
 - `/draft-write <drafts/blog/slug.md>` (skill): writes the prose of a blog draft from its `/blog-outline`
   skeleton. Uses only the outline, my notes, the project records, and official docs. Saves the outline in
   `drafts/.review-backup/` first. `npm run publish` refuses a draft that still has `[TODO` lines.
@@ -93,7 +93,7 @@ project to add new progress; it continues from the commit named in the page's "P
 - `scripts/post.mjs`: the `new` and `publish` commands.
 - `.claude/skills/`: `review-english` (fixes the English in a draft), `publish` (publish + deploy),
   `blog-outline` (blog skeletons; `lauren-tan.md` is its record of how her posts are built, `lauren.mjs`
-  reads no.lol), `draft-write` (blog prose from an outline, by explicit override), and `write-project` (project pages). `review-english` runs on Sonnet (`model: sonnet`). That may not apply in auto or plan mode;
+  reads no.lol to update it, only when I ask), `draft-write` (blog prose from an outline, by explicit override), and `write-project` (project pages). `review-english` runs on Sonnet (`model: sonnet`). That may not apply in auto or plan mode;
   there, use `claude -p --model sonnet "/review-english <draft>"`.
 - RSS (`/rss.xml`) includes blog posts and TILs.
 
