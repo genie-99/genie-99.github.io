@@ -7,7 +7,7 @@ heroImage: ../../assets/blog/i-attend-to-ai-auto-rag-conference/IMG_9243.jpg
 heroAlt: "The title slide of the AutoRAG Agent Open-source Conference 2026, with the host logos at the bottom"
 ---
 
-**tl;dr:** On December 14, 2026, I attended the AutoRAG Agent Open-source Conference 2026. I heard four talks, and together they answered one question: is RAG dead? Their answer was no. RAG did not die. It moved.
+**tl;dr:** On December 14, 2026, I attended the AutoRAG Agent Open-source Conference 2026. I listened to four talks, and together they answered one question: is RAG dead? Their answer was no. RAG did not die. It moved.
 
 RAG means retrieval-augmented generation: an AI model first searches documents, then answers with what it found. People say that RAG is important. I went to see how teams design its internal structure and where they use it in practice.
 
@@ -50,6 +50,10 @@ Its design is a loop of six steps:
 
 grep runs on the parsed Markdown, not on the raw binary files. He said this keeps it fast, even when it runs dozens of times.
 
+![Diagram: AutoRAG Agent's six steps in a loop (connect, parse, search, verify, remember, rank). In step 3, BM25, SPLADE, dense vectors, and grep run together, and a reranker keeps the key evidence.](../../assets/blog/i-attend-to-ai-auto-rag-conference/diagram-autorag-search.png)
+
+*My diagram, drawn from the talk's slides.*
+
 He gave two numbers. After about 300 questions, the ranker improved search by up to 32.1%, depending on the dataset. He also showed Dazzi, a file explorer built on AutoRAG Agent, and said it is 2.6 times faster than Claude Code. These are the speaker's numbers. I did not test them.
 
 ## Agent RAG at scale
@@ -58,7 +62,7 @@ The second talk came from Kyung-rok Lee, known online as TeddyNote, the CEO of B
 
 He started with the scale. They had 110,000 documents and more than 10 million chunks. One long document can have about 3,000 pages. The customer wanted about 98% accuracy.
 
-He showed the usual way first: vector search. It turns text into numbers and finds chunks with a similar meaning. At this scale, it broke in two ways.
+He showed the usual way first: vector search. It turns text into numbers and finds chunks with a similar meaning. At this scale, it split into two ways.
 
 First, similar chunks push the right answer down. With few candidates, the right chunk ranked 2nd. After similar chunks were added, it dropped to 4th, outside the top 3:
 
@@ -81,6 +85,10 @@ Their tool, `grep_documents`, works in two steps. Take the question "Do I get th
 ![Slide: grep_documents first limits the search to product A's terms, then finds "salary transfer" in chunk #122](../../assets/blog/i-attend-to-ai-auto-rag-conference/IMG_9258.jpg)
 
 After that, it reads around the hit. In vector search, the order of chunks means nothing. With grep, #122 is a place, so the agent reads the chunks before and after it to find conditions and exceptions.
+
+![Diagram: vector search over more than 10 million chunks also returns other products' terms. grep_documents first filters to product A, then greps for salary transfer to find chunk #122, then reads the chunks around it.](../../assets/blog/i-attend-to-ai-auto-rag-conference/diagram-braincrew-grep.png)
+
+*My diagram, drawn from the talk's slides.*
 
 He also cited a May 2026 paper, DR-DCI. It loads only the related documents into a workspace before it searches. Compared with searching the whole corpus, accuracy rose from 62.9% to 71.2%. The average time fell from 3,139 seconds to 146 seconds.
 
@@ -108,6 +116,10 @@ Company documents are harder than code. In code, you usually know which file hol
 4. **Multi-hop questions**: one answer can need several documents, such as my insurance, then the year I joined, then its cancellation terms. The loop cannot run forever, and it is hard to decide when to stop.
 
 Upstage's answer is to do the work in advance. They read documents ahead of time with their own parser. They extract facts ahead of time, such as the dates and amounts on expense claims. And they link documents ahead of time into an ontology: a rough map of which documents connect to which. The map helps the agent loop run fewer times.
+
+![Diagram: for code, an agent loop greps and reads when the question comes. For company documents, Upstage reads, indexes, extracts, and links them before the question, so the agent loop with the map runs fewer times.](../../assets/blog/i-attend-to-ai-auto-rag-conference/diagram-upstage-before-question.png)
+
+*My diagram, drawn from the talk's slides.*
 
 ![Slide: four lessons from Upstage's early tests](../../assets/blog/i-attend-to-ai-auto-rag-conference/IMG_9287.jpg)
 
@@ -143,6 +155,10 @@ Then he showed a 9-layer agentic stack. RAG does not disappear. It becomes layer
 ![Slide: the 9-layer agentic stack, with data and context (RAG) at layer 3 and orchestration at layer 5](../../assets/blog/i-attend-to-ai-auto-rag-conference/IMG_9297.jpg)
 
 In his design, a router picks grep, vector search, or SQL for each type of question. He said this is where the search-method debate ends. Before any action that cannot be undone, a person approves it.
+
+![Diagram: an orchestrator takes a goal, makes a plan, routes each step to a tool (RAG, grep, vector search, SQL, expert agents, or human approval), verifies the result, and finishes with an audit log. If a check fails, it plans again.](../../assets/blog/i-attend-to-ai-auto-rag-conference/diagram-orchestrator.png)
+
+*My diagram, drawn from the talk's slides.*
 
 He also showed where companies are today. According to Okta (2026), 91% of companies already use AI agents, but only 10% have a good plan to manage them.
 
