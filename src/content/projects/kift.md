@@ -41,6 +41,16 @@ After      The admin sends the voucher to the buyer by text message.
 Taking the stock and saving the order happen in one database transaction. If one fails, both are undone. Each account
 can hold only one valid order per event.
 
+### Who does what
+
+This use-case diagram shows what each person and each outside service does. Members can also do what visitors do.
+
+![Use-case diagram of Kift. Visitors sign up, log in, browse events, and read the chat. Members send messages, order, pay, and view their orders. Admins manage products and events, search members, and moderate the chat. Claude finds and masks abuse. PortOne takes part in payment, verification, and refunds.](../../assets/projects/kift/kift-use-cases.png)
+
+### Architecture
+
+![Architecture of Kift. The browser reaches Nginx on an Amazon EC2 server. Nginx sends REST requests to the shop server and chat traffic to the chat server. Both servers use MySQL. The chat server also uses Redis and Claude, and the shop server uses PortOne.](../../assets/projects/kift/kift-architecture.png)
+
 The system has these parts:
 
 | Part | What it does | Built with |
@@ -49,6 +59,15 @@ The system has these parts:
 | [Shop server](https://github.com/1kift/backend) | Members, products, events, orders, payments | Spring Boot, MySQL |
 | Chat server | Live chat, spam limits, AI moderation | Spring Boot, WebSocket (STOMP), Redis |
 | Outside services | Payments, and AI that reads chat | PortOne, Claude Haiku 5.5 |
+
+### Database
+
+![Entity-relationship diagram of the eight Kift tables: product, event, orders, payment, user, refresh_token, chat, and chat_sanction. A product has many events, an event has many orders, and an order has many payments. A user has many orders, payments, refresh tokens, and chat messages. A chat message has many sanctions.](../../assets/projects/kift/kift-erd.png)
+
+One order can have several payments, because a user can try again after a failed one. The `chat` table keeps only
+messages that are evidence for a warning or a ban. Other messages stay in Redis. FK marks a column that points to
+another table by ID; the database itself does not declare foreign keys. Every table also has four columns for who
+created or changed a row, and when.
 
 My teammates built most of the ordering code, the base chat server, and the deployment.
 
