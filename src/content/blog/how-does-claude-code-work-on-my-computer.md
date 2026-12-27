@@ -3,6 +3,12 @@ title: "How does Claude Code work on my computer?"
 description: "I opened every folder in ~/.claude to see what Claude Code saves when I start a session, send a prompt, or use a skill."
 pubDate: 2026-12-27
 tags: [claude-code]
+heroImage: ../../assets/blog/how-does-claude-code-work-on-my-computer/ethan-brooke-HeidHn3TmKU-unsplash-wide.jpg
+heroAlt: "Two people sharing an umbrella on a snowy shopping street in Korea at night, between bright shop signs"
+heroCredit: "Ethan Brooke"
+heroCreditUrl: "https://unsplash.com/@seoulinspired?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText"
+heroSource: "Unsplash"
+heroSourceUrl: "https://unsplash.com/photos/HeidHn3TmKU?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText"
 ---
 
 I wanted to know how Claude Code starts and works on my computer. The answer is in one folder, `~/.claude`. I control only a few files there, such as my settings and skills. Claude Code writes almost everything else while it works: conversations, file copies, logs, and caches.
