@@ -1,0 +1,10 @@
+---
+// An entry shown in full inside a list. Its headings move down one level (h2 -> h3), so they sit
+// under the entry's title, and lose their ids, which could repeat across entries on one page.
+const html = (await Astro.slots.render('default')) ?? '';
+const nested = html.replace(/<(\/?)h([2-5])\b([^>]*)>/g, (_, slash, level, attributes) => {
+	return `<${slash}h${Number(level) + 1}${attributes.replace(/\sid="[^"]*"/, '')}>`;
+});
+---
+
+<Fragment set:html={nested} />

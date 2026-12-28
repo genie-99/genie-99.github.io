@@ -55,6 +55,10 @@ const projects = defineCollection({
 			stack: z.array(z.string()).max(2).default([]),
 			repo: z.url().optional(),
 			demo: z.url().optional(),
+			// One line under the screenshot, for example when its text is not in English.
+			heroCaption: z.string().optional(),
+			// One problem and its result, shown on the home page with a link to that section of the project page.
+			highlight: z.object({ text: z.string(), section: z.string() }).optional(),
 			featured: z.boolean().default(false),
 		}),
 });

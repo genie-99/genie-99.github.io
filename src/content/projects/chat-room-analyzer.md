@@ -4,9 +4,9 @@ description: "A Next.js app that reads a group chat export and lists what the ro
 pubDate: 2026-12-04
 heroImage: ../../assets/projects/chat-room-analyzer/chat-room-analyzer.png
 heroAlt: "Chat Room Analyzer after reading the sample chat: 42 messages from 7 people, and a summary card in Korean."
-stack: ["Claude Code"]
+stack: ["Next.js", "OpenAI API"]
 repo: "https://github.com/genie-99/demo-project"
-featured: true
+featured: false
 ---
 
 Chat Room Analyzer reads a group chat export and tells the room owner what needs attention: unanswered questions,

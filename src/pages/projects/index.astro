@@ -4,12 +4,10 @@ import { Image } from 'astro:assets';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
-import { byNewest } from '../../utils';
+import TagList from '../../components/TagList.astro';
+import { byFeatured } from '../../utils';
 
-// Featured projects first, then newest first.
-const projects = (await getCollection('projects')).sort(
-	(a, b) => Number(b.data.featured) - Number(a.data.featured) || byNewest(a, b),
-);
+const projects = (await getCollection('projects')).sort(byFeatured);
 ---
 
 <!doctype html>
@@ -39,7 +37,10 @@ const projects = (await getCollection('projects')).sort(
 				font-size: 1.3em;
 			}
 			.card h2 a {
-				text-decoration: none;
+				text-decoration-color: transparent;
+			}
+			.card h2 a:hover {
+				text-decoration-color: var(--accent);
 			}
 			.card p {
 				margin: 0 0 0.75em;
@@ -51,40 +52,28 @@ const projects = (await getCollection('projects')).sort(
 			.shot img {
 				display: block;
 				width: 100%;
-				height: auto;
+				/* One shape for every project, so no screenshot outweighs the first one. */
+				aspect-ratio: 13 / 7;
+				object-fit: cover;
+				object-position: bottom;
 				border: 1px solid var(--border);
-				border-radius: 8px;
+				border-radius: var(--radius-small);
 				transition: opacity 0.15s ease;
 			}
 			.shot:hover img {
 				opacity: 0.85;
 			}
-			.stack {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.4em;
-				margin: 0 0 0.9em;
-				padding: 0;
-				list-style: none;
-			}
-			.stack li {
-				padding: 0.15em 0.6em;
-				font-family: var(--font-mono);
-				font-size: 0.7em;
-				border-radius: 6px;
-				background: var(--code-bg);
-				color: var(--muted);
-			}
 			.links {
 				display: flex;
 				gap: 1.25em;
-				font-size: 0.9em;
+				margin-top: 0.9em;
+				font-size: 0.95em;
 			}
 		</style>
 	</head>
 	<body>
 		<Header />
-		<main>
+		<main id="main">
 			<h1>Projects</h1>
 			{projects.length === 0 && <p class="empty">Nothing here yet.</p>}
 			<ul class="projects">
@@ -107,15 +96,21 @@ const projects = (await getCollection('projects')).sort(
 								</a>
 							)}
 							<p>{project.data.description}</p>
-							<ul class="stack">
-								{project.data.stack.map((item) => (
-									<li>{item}</li>
-								))}
-							</ul>
+							<TagList tags={project.data.stack} />
 							<div class="links">
-								<a href={`/projects/${project.id}/`}>Read more →</a>
-								{project.data.repo && <a href={project.data.repo}>Code</a>}
-								{project.data.demo && <a href={project.data.demo}>Demo</a>}
+								<a class="tap" href={`/projects/${project.id}/`}>
+									How it was built<span class="sr-only">: {project.data.title}</span>
+								</a>
+								{project.data.demo && (
+									<a class="tap" href={project.data.demo}>
+										Demo<span class="sr-only"> of {project.data.title}</span>
+									</a>
+								)}
+								{project.data.repo && (
+									<a class="tap" href={project.data.repo}>
+										Code<span class="sr-only"> for {project.data.title}</span>
+									</a>
+								)}
 							</div>
 						</li>
 					))

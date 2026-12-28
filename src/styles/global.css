@@ -20,9 +20,12 @@
 	--frame: light-dark(#c3eafd, #1f3a4b);
 	--accent: light-dark(#1a6189, #a3dcfa);
 	--accent-soft: light-dark(#e4f5fe, #2c353c);
+	/* Link underlines: a stronger sky than the frame, so links stand out (3:1 or more). */
+	--link-line: light-dark(#3d92bd, #4f86a4);
 
 	--frame-width: 10px;
 	--radius: 12px;
+	--radius-small: 8px;
 	--content: 680px;
 
 	/* Custom cursors (public/cursors/): image, hotspot (x y), then the system cursor as a fallback. */
@@ -106,6 +109,7 @@ h6 {
 	line-height: 1.2;
 	letter-spacing: -0.01em;
 	color: var(--text);
+	text-wrap: balance;
 }
 h1 {
 	font-size: 2.6em;
@@ -127,11 +131,17 @@ p {
 	margin: 0 0 1.1em;
 }
 
+/* Avoid a single word alone on the last line. */
+p,
+li {
+	text-wrap: pretty;
+}
+
 a {
 	color: inherit;
 	text-decoration: underline;
-	text-decoration-color: var(--frame);
-	text-decoration-thickness: 0.15em;
+	text-decoration-color: var(--link-line);
+	text-decoration-thickness: 0.1em;
 	text-underline-offset: 0.2em;
 	transition:
 		color 0.15s ease,
@@ -140,6 +150,12 @@ a {
 a:hover {
 	color: var(--accent);
 	text-decoration-color: var(--accent);
+}
+
+/* One focus ring for everything reachable by keyboard. */
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
 }
 
 strong,
@@ -175,6 +191,12 @@ td {
 	padding: 0.4em 0.6em;
 	border-bottom: 1px solid var(--border);
 	text-align: left;
+}
+
+/* Added around every Markdown table (src/markdown/plugins.mjs): a wide table scrolls by itself. */
+.table-scroll {
+	margin: 0 0 1.1em;
+	overflow-x: auto;
 }
 
 code,
@@ -214,8 +236,31 @@ pre > code {
 }
 
 /* Shared small pieces */
+
+/* First thing the Tab key reaches: jumps over the header. Hidden until it has focus. */
+.skip {
+	position: fixed;
+	top: calc(var(--frame-width) + 0.5em);
+	left: calc(var(--frame-width) + 0.5em);
+	z-index: 20;
+	padding: 0.5em 0.9em;
+	border-radius: var(--radius-small);
+	background: var(--surface);
+}
+.skip:not(:focus) {
+	clip-path: inset(50%);
+}
+
+/* A bigger tap area (44px high) for short links, without moving anything around them. */
+.tap {
+	--tap: max(0px, (44px - 1lh) / 2);
+	display: inline-block;
+	margin: calc(-1 * var(--tap)) -0.35em;
+	padding: var(--tap) 0.35em;
+}
 .meta {
 	font-size: 0.8em;
+	font-variant-numeric: tabular-nums;
 	color: var(--muted);
 }
 .empty {
@@ -235,6 +280,11 @@ pre > code {
 	}
 	main {
 		padding-top: 1.5em;
+	}
+	/* Aligned code (logs, text diagrams) keeps its columns and scrolls instead of wrapping.
+	   !important: Shiki sets white-space inline. */
+	pre.astro-code {
+		white-space: pre !important;
 	}
 }
 

@@ -26,11 +26,13 @@ const { entries } = Astro.props;
 		<p class="empty">Nothing here yet.</p>
 	) : (
 		<ul class="entries">
-			{entries.map((entry) => (
+			{entries.map((entry, i) => (
 				<li>
-					<a class="title" href={entry.href}>
-						{entry.title}
-					</a>
+					<h2>
+						<a class="tap" href={entry.href}>
+							{entry.title}
+						</a>
+					</h2>
 					<div class="meta">
 						<FormattedDate date={entry.date} />
 						{entry.readingTime && <span> · {entry.readingTime}</span>}
@@ -44,6 +46,7 @@ const { entries } = Astro.props;
 								width={Math.min(1360, entry.image.width)}
 								widths={[680, 1020, 1360]}
 								sizes="(min-width: 720px) 680px, 100vw"
+								priority={i === 0}
 							/>
 						</a>
 					)}
@@ -61,18 +64,22 @@ const { entries } = Astro.props;
 		list-style: none;
 	}
 	.entries li {
-		padding: 1.1em 0;
+		padding: 2em 0;
 		border-bottom: 1px solid var(--border);
 	}
 	.entries li:first-child {
 		padding-top: 0.25em;
 	}
-	.title {
-		font-family: var(--font-serif);
-		font-size: 1.2em;
-		font-weight: 600;
+	h2 {
+		margin: 0;
+		font-size: 1.3em;
 		line-height: 1.3;
-		text-decoration: none;
+	}
+	h2 a {
+		text-decoration-color: transparent;
+	}
+	h2 a:hover {
+		text-decoration-color: var(--accent);
 	}
 	.meta {
 		margin-top: 0.2em;

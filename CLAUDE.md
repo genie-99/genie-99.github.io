@@ -86,10 +86,21 @@ project to add new progress; it continues from the commit named in the page's "P
   without spaces). Publish copies them to `src/assets/<collection>/<slug>/`; Astro builds them as WebP.
 - Blog cover photo: `heroImage: ../images/<file>` in a draft's frontmatter (publish copies it too), with
   optional `heroAlt` and a credit line (`heroCredit`, `heroCreditUrl`, `heroSource`, `heroSourceUrl`).
-  Shown full-bleed under the title (like no.lol), and in the post lists on the home page and `/blog/`.
+  Shown full-bleed under the title (like no.lol), large in `/blog/`, and as a small thumbnail on the home page.
 - Project screenshot: the same `heroImage` and `heroAlt` in a project draft. Shown framed (border, up to 880px)
-  under the title, and on the card in `/projects/`.
+  under the title, on the card in `/projects/`, and on the home page.
+- `heroCaption` (a visible line under the screenshot) and `highlight` (one problem and its result, shown on the
+  home page with a link to its section) are optional in a project draft. The intro may use `[text](url)` links.
+- Home page order: intro, projects, latest posts, TILs. The first project is shown large: the one with
+  `featured: true` (keep it on one project), then the newest.
+- Project pages with six or more `##` sections start with an "On this page" list of links (`projects/[...slug].astro`).
+- `/til/` starts with a closed list of all titles; every entry page ends with a link back to its list
+  (`listLink` in `BlogPost.astro`).
+- `src/assets/share.png`: link preview (1200x630) for pages without their own cover photo or screenshot.
 - `templates/`: starting point per type. `WRITING.md`: style guide used by `/review-english`.
+- `src/markdown/plugins.mjs`: changes the HTML of all Markdown content (wide tables scroll by themselves,
+  images get smaller copies for small screens).
+- `src/pages/404.astro`: shown by GitHub Pages for any address that doesn't exist.
 - `scripts/post.mjs`: the `new` and `publish` commands.
 - `.claude/skills/`: `review-english` (fixes the English in a draft), `publish` (publish + deploy),
   `blog-outline` (blog skeletons; `lauren-tan.md` is its record of how her posts are built, `lauren.mjs`
@@ -100,6 +111,7 @@ project to add new progress; it continues from the commit named in the page's "P
 ## Design
 
 Clean, with one soft pastel accent ("sky", taken from the avatar background).
+`DESIGN.md` records the full design system for design tools; after changing a token or shared component, update it too.
 
 - Colors are tokens in `src/styles/global.css`, each written as `light-dark(light, dark)`;
   the theme follows the OS until a visitor picks one with the header toggle (saved in
@@ -109,7 +121,11 @@ Clean, with one soft pastel accent ("sky", taken from the avatar background).
 - The pastel frame around the viewport is `body::before`.
 - Fonts (self-hosted at build via `fonts` in `astro.config.mjs`): Fraunces for headings
   (`--font-serif`), Inter for body (`--font-sans`), Fira Code for code (`--font-mono`).
-- Code blocks: Shiki dual themes (`github-light` / `github-dark`), switched in `global.css`.
+- Code blocks: Shiki dual themes (`github-light-default` / `github-dark-default`, which pass AA), switched in `global.css`.
+- Link underlines use `--link-line` (3:1 or more), not `--frame`, which is too light for them.
+- Keyboard: one `:focus-visible` ring for the whole site (`global.css`), and a "Skip to content" link in
+  `Header.astro` that jumps to `<main id="main">`, so every page needs that id.
+- Short standalone links get the `tap` class: a 44px tap area that doesn't move the layout.
 - Avatar: `src/assets/avatar.png` (header). Favicons in `public/` (`favicon.ico`,
   `icon-192.png`, `apple-touch-icon.png`) were cropped from the same illustration.
 - Cursors: `public/cursors/arrow.svg` (default), `pointer.svg` (links, buttons) and `text.svg` (text blocks),

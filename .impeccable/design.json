@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T16:15:45.484191+00:00",
+  "title": "Design System: Sangjin Lee",
+  "extensions": {
+    "colorMeta": {
+      "sky-ink": {
+        "role": "primary",
+        "displayName": "Sky ink",
+        "canonical": "#1a6189",
+        "cssVariable": "--accent",
+        "tonalRamp": [
+          "oklch(15% 0.037 239)",
+          "oklch(27% 0.065 239)",
+          "oklch(38% 0.093 239)",
+          "oklch(50% 0.093 239)",
+          "oklch(61% 0.093 239)",
+          "oklch(73% 0.084 239)",
+          "oklch(84% 0.056 239)",
+          "oklch(95% 0.023 239)"
+        ]
+      },
+      "sky-ink-dark": {
+        "role": "primary",
+        "displayName": "Sky ink (dark theme)",
+        "canonical": "#a3dcfa",
+        "cssVariable": "--accent",
+        "tonalRamp": [
+          "oklch(15% 0.029 232)",
+          "oklch(27% 0.050 232)",
+          "oklch(38% 0.072 232)",
+          "oklch(50% 0.072 232)",
+          "oklch(61% 0.072 232)",
+          "oklch(73% 0.064 232)",
+          "oklch(84% 0.043 232)",
+          "oklch(95% 0.018 232)"
+        ]
+      },
+      "sky-line": {
+        "role": "primary",
+        "displayName": "Sky line",
+        "canonical": "#3d92bd",
+        "cssVariable": "--link-line",
+        "tonalRamp": [
+          "oklch(15% 0.041 234)",
+          "oklch(27% 0.073 234)",
+          "oklch(38% 0.104 234)",
+          "oklch(50% 0.104 234)",
+          "oklch(61% 0.104 234)",
+          "oklch(73% 0.093 234)",
+          "oklch(84% 0.062 234)",
+          "oklch(95% 0.026 234)"
+        ]
+      },
+      "sky-line-dark": {
+        "role": "primary",
+        "displayName": "Sky line (dark theme)",
+        "canonical": "#4f86a4",
+        "cssVariable": "--link-line",
+        "tonalRamp": [
+          "oklch(15% 0.030 234)",
+          "oklch(27% 0.052 234)",
+          "oklch(38% 0.074 234)",
+          "oklch(50% 0.074 234)",
+          "oklch(61% 0.074 234)",
+          "oklch(73% 0.067 234)",
+          "oklch(84% 0.045 234)",
+          "oklch(95% 0.019 234)"
+        ]
+      },
+      "sky-frame": {
+        "role": "primary",
+        "displayName": "Sky frame",
+        "canonical": "#c3eafd",
+        "cssVariable": "--frame",
+        "tonalRamp": [
+          "oklch(15% 0.019 229)",
+          "oklch(27% 0.034 229)",
+          "oklch(38% 0.048 229)",
+          "oklch(50% 0.048 229)",
+          "oklch(61% 0.048 229)",
+          "oklch(73% 0.043 229)",
+          "oklch(84% 0.029 229)",
+          "oklch(95% 0.012 229)"
+        ]
+      },
+      "sky-frame-dark": {
+        "role": "primary",
+        "displayName": "Sky frame (dark theme)",
+        "canonical": "#1f3a4b",
+        "cssVariable": "--frame",
+        "tonalRamp": [
+          "oklch(15% 0.018 238)",
+          "oklch(27% 0.031 238)",
+          "oklch(38% 0.045 238)",
+          "oklch(50% 0.045 238)",
+          "oklch(61% 0.045 238)",
+          "oklch(73% 0.040 238)",
+          "oklch(84% 0.027 238)",
+          "oklch(95% 0.011 238)"
+        ]
+      },
+      "sky-soft": {
+        "role": "primary",
+        "displayName": "Sky soft",
+        "canonical": "#e4f5fe",
+        "cssVariable": "--accent-soft",
+        "tonalRamp": [
+          "oklch(15% 0.009 231)",
+          "oklch(27% 0.015 231)",
+          "oklch(38% 0.022 231)",
+          "oklch(50% 0.022 231)",
+          "oklch(61% 0.022 231)",
+          "oklch(73% 0.020 231)",
+          "oklch(84% 0.013 231)",
+          "oklch(95% 0.005 231)"
+        ]
+      },
+      "sky-soft-dark": {
+        "role": "primary",
+        "displayName": "Sky soft (dark theme)",
+        "canonical": "#2c353c",
+        "cssVariable": "--accent-soft",
+        "tonalRamp": [
+          "oklch(15% 0.007 242)",
+          "oklch(27% 0.012 242)",
+          "oklch(38% 0.017 242)",
+          "oklch(50% 0.017 242)",
+          "oklch(61% 0.017 242)",
+          "oklch(73% 0.016 242)",
+          "oklch(84% 0.010 242)",
+          "oklch(95% 0.004 242)"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Page",
+        "canonical": "#fdfcfb",
+        "cssVariable": "--bg",
+        "tonalRamp": [
+          "oklch(15% 0.001 68)",
+          "oklch(27% 0.001 68)",
+          "oklch(38% 0.002 68)",
+          "oklch(50% 0.002 68)",
+          "oklch(61% 0.002 68)",
+          "oklch(73% 0.002 68)",
+          "oklch(84% 0.001 68)",
+          "oklch(95% 0.000 68)"
+        ]
+      },
+      "page-dark": {
+        "role": "neutral",
+        "displayName": "Page (dark theme)",
+        "canonical": "#151518",
+        "cssVariable": "--bg",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(27% 0.004 286)",
+          "oklch(38% 0.006 286)",
+          "oklch(50% 0.006 286)",
+          "oklch(61% 0.006 286)",
+          "oklch(73% 0.005 286)",
+          "oklch(84% 0.004 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "cssVariable": "--surface",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(50% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(73% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface (dark theme)",
+        "canonical": "#1c1c21",
+        "cssVariable": "--surface",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.007 286)",
+          "oklch(38% 0.010 286)",
+          "oklch(50% 0.010 286)",
+          "oklch(61% 0.010 286)",
+          "oklch(73% 0.009 286)",
+          "oklch(84% 0.006 286)",
+          "oklch(95% 0.002 286)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#1f2329",
+        "cssVariable": "--text",
+        "tonalRamp": [
+          "oklch(15% 0.005 258)",
+          "oklch(27% 0.009 258)",
+          "oklch(38% 0.013 258)",
+          "oklch(50% 0.013 258)",
+          "oklch(61% 0.013 258)",
+          "oklch(73% 0.011 258)",
+          "oklch(84% 0.008 258)",
+          "oklch(95% 0.003 258)"
+        ]
+      },
+      "text-dark": {
+        "role": "neutral",
+        "displayName": "Text (dark theme)",
+        "canonical": "#e7e7ea",
+        "cssVariable": "--text",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(27% 0.003 286)",
+          "oklch(38% 0.004 286)",
+          "oklch(50% 0.004 286)",
+          "oklch(61% 0.004 286)",
+          "oklch(73% 0.004 286)",
+          "oklch(84% 0.002 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#5f6672",
+        "cssVariable": "--muted",
+        "tonalRamp": [
+          "oklch(15% 0.008 261)",
+          "oklch(27% 0.015 261)",
+          "oklch(38% 0.021 261)",
+          "oklch(50% 0.021 261)",
+          "oklch(61% 0.021 261)",
+          "oklch(73% 0.019 261)",
+          "oklch(84% 0.013 261)",
+          "oklch(95% 0.005 261)"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted (dark theme)",
+        "canonical": "#a0a4ad",
+        "cssVariable": "--muted",
+        "tonalRamp": [
+          "oklch(15% 0.006 267)",
+          "oklch(27% 0.010 267)",
+          "oklch(38% 0.014 267)",
+          "oklch(50% 0.014 267)",
+          "oklch(61% 0.014 267)",
+          "oklch(73% 0.012 267)",
+          "oklch(84% 0.008 267)",
+          "oklch(95% 0.003 267)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "canonical": "#ececef",
+        "cssVariable": "--border",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(27% 0.003 286)",
+          "oklch(38% 0.004 286)",
+          "oklch(50% 0.004 286)",
+          "oklch(61% 0.004 286)",
+          "oklch(73% 0.004 286)",
+          "oklch(84% 0.002 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "border-dark": {
+        "role": "neutral",
+        "displayName": "Border (dark theme)",
+        "canonical": "#2a2a31",
+        "cssVariable": "--border",
+        "tonalRamp": [
+          "oklch(15% 0.005 286)",
+          "oklch(27% 0.009 286)",
+          "oklch(38% 0.013 286)",
+          "oklch(50% 0.013 286)",
+          "oklch(61% 0.013 286)",
+          "oklch(73% 0.011 286)",
+          "oklch(84% 0.008 286)",
+          "oklch(95% 0.003 286)"
+        ]
+      },
+      "code-bg": {
+        "role": "neutral",
+        "displayName": "Code bg",
+        "canonical": "#f3f3f5",
+        "cssVariable": "--code-bg",
+        "tonalRamp": [
+          "oklch(15% 0.001 286)",
+          "oklch(27% 0.002 286)",
+          "oklch(38% 0.003 286)",
+          "oklch(50% 0.003 286)",
+          "oklch(61% 0.003 286)",
+          "oklch(73% 0.002 286)",
+          "oklch(84% 0.002 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "code-bg-dark": {
+        "role": "neutral",
+        "displayName": "Code bg (dark theme)",
+        "canonical": "#23232a",
+        "cssVariable": "--code-bg",
+        "tonalRamp": [
+          "oklch(15% 0.005 285)",
+          "oklch(27% 0.009 285)",
+          "oklch(38% 0.013 285)",
+          "oklch(50% 0.013 285)",
+          "oklch(61% 0.013 285)",
+          "oklch(73% 0.012 285)",
+          "oklch(84% 0.008 285)",
+          "oklch(95% 0.003 285)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one h1 on each page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "h2 in an entry."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3 and entry titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Text in the column."
+      },
+      "body-phone": {
+        "displayName": "Body-phone",
+        "purpose": "Text at 720px and below."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Dates and reading time."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code, logs, and text diagrams only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "avatar-ring",
+        "value": "0 0 0 2px var(--frame)",
+        "purpose": "Solid ring around the avatar. Not used for depth."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hover",
+        "value": "0.15s ease",
+        "purpose": "Color, underline, border, and picture opacity on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Link",
+      "kind": "custom",
+      "description": "Text link with a sky line underline.",
+      "html": "<a class=\"ds-link\" href=\"#\">Demo</a>",
+      "css": ".ds-link{color:var(--text);font:400 18px/1.7 var(--font-sans);text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:.1em;text-underline-offset:.2em;transition:color .15s ease,text-decoration-color .15s ease}.ds-link:hover,.ds-link:active{color:var(--accent);text-decoration-color:var(--accent)}.ds-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Section links; the current one is underlined.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Projects</a><a href=\"#\">Blog</a><a href=\"#\">TIL</a></nav>",
+      "css": ".ds-nav{display:flex;gap:1.25em;font:400 17px/1.7 var(--font-sans)}.ds-nav a{color:var(--muted);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.2em}.ds-nav a:hover,.ds-nav a:active,.ds-nav a[aria-current]{color:var(--text);text-decoration-color:var(--link-line)}.ds-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Label for a topic or a stack item. Not a link.",
+      "html": "<span class=\"ds-tag\">Spring Boot</span>",
+      "css": ".ds-tag{display:inline-block;padding:.15em .65em;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:400 13px/1.5 var(--font-sans)}"
+    },
+    {
+      "name": "Project card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "One project on /projects/.",
+      "html": "<article class=\"ds-card\"><h2><a href=\"#\">Project title</a></h2><p>One or two sentences about the project.</p></article>",
+      "css": ".ds-card{padding:1.4em 1.5em;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);font:400 18px/1.7 var(--font-sans);transition:border-color .15s ease}.ds-card:hover{border-color:var(--frame)}.ds-card h2{margin:0 0 .3em;font:600 1.3em/1.2 var(--font-serif)}.ds-card p{margin:0}.ds-card a{color:inherit;text-decoration:none}.ds-card a:hover,.ds-card a:active{color:var(--accent)}.ds-card a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "One-line row",
+      "kind": "custom",
+      "description": "A title and a date, used for TILs on the home page.",
+      "html": "<div class=\"ds-row\"><a href=\"#\">What CORS is</a><span>Dec 11, 2026</span></div>",
+      "css": ".ds-row{display:flex;justify-content:space-between;align-items:baseline;gap:1em;border-bottom:1px solid var(--border)}.ds-row a{padding:.7em 0;color:var(--text);font:600 20px/1.35 var(--font-serif);text-decoration:none}.ds-row a:hover,.ds-row a:active{color:var(--accent)}.ds-row a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-row span{color:var(--muted);font:400 14px var(--font-sans);font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Theme button",
+      "kind": "button",
+      "description": "Switches between light and dark.",
+      "html": "<button class=\"ds-theme\" type=\"button\" aria-label=\"Dark mode\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z\"></path></svg></button>",
+      "css": ".ds-theme{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted)}.ds-theme:hover,.ds-theme:active{background:var(--accent-soft);color:var(--text)}.ds-theme:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Reading first, one sky color",
+    "overview": "A single column of text on a near-white or near-black page. The words, screenshots, and code carry the page, and the interface around them stays quiet. The one color comes from the background of the avatar illustration.\n\nWhat makes the site personal is small and fixed: the avatar, the sky frame around the viewport, and the cursors drawn for this site. They stay the same on every page.",
+    "keyCharacteristics": [
+      "One 680px column, with only photos and project screenshots allowed to be wider",
+      "One accent hue, in a light and a dark version",
+      "Serif headings, sans-serif body",
+      "Flat: thin borders and space, no shadows",
+      "Light and dark themes with the same layout"
+    ],
+    "rules": [
+      {
+        "name": "The One Hue Rule",
+        "body": "Sky is the only accent hue. Screenshots, photos, and code highlighting bring their own colors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Frame Is Not Text Rule",
+        "body": "`--frame` is too light for text or underlines. Use `--accent` for text and `--link-line` for underlines.",
+        "section": "colors"
+      },
+      {
+        "name": "The Token Rule",
+        "body": "Components use the variables, never raw hex. Accent text keeps 4.5:1 contrast in both themes.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** keep the avatar, sky frame, and custom cursors on every page.",
+      "**Do** use `--cursor-pointer`, `--cursor-text`, and `--cursor-default` instead of the system cursor names.",
+      "**Do** check every change in both themes, and at 1440px, 390px, and 320px.",
+      "**Do** put a title above its picture."
+    ],
+    "donts": [
+      "**Don't** add a second accent hue, gradient text, or decorative shadows.",
+      "**Don't** use `--frame` for text or link underlines.",
+      "**Don't** use the code font for anything but code.",
+      "**Don't** add client-side JavaScript for a visual effect."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "f2309a6d9810849a3feecf43988acbf26759243b8c00834fccedd5b4235623f5"
+  }
+}

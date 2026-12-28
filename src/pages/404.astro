@@ -1,0 +1,48 @@
+---
+// GitHub Pages serves this page for any address that doesn't exist.
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title="Page not found" description="This page doesn't exist." />
+		<style>
+			ul {
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+			li {
+				padding: 0.7em 0;
+				border-bottom: 1px solid var(--border);
+			}
+			li a {
+				font-family: var(--font-serif);
+				font-size: 1.2em;
+				font-weight: 600;
+			}
+			li span {
+				display: block;
+				color: var(--muted);
+				font-size: 0.9em;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main id="main">
+			<h1>Page not found</h1>
+			<p>There is nothing at this address. The link may be old or mistyped. Try one of these:</p>
+			<ul>
+				<li><a class="tap" href="/projects/">Projects</a><span>Things I built</span></li>
+				<li><a class="tap" href="/blog/">Blog</a><span>Longer posts</span></li>
+				<li><a class="tap" href="/til/">Today I learned</a><span>Short notes</span></li>
+				<li><a class="tap" href="/">Home</a><span>Who I am, and the latest posts</span></li>
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>

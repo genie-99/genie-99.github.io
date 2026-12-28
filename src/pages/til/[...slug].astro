@@ -15,6 +15,6 @@ const til = Astro.props;
 const { Content } = await render(til);
 ---
 
-<BlogPost {...til.data}>
+<BlogPost {...til.data} listLink={{ href: '/til/', text: 'All TILs' }}>
 	<Content />
 </BlogPost>

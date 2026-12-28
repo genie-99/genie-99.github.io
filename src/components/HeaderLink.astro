@@ -4,9 +4,8 @@ import type { HTMLAttributes } from 'astro/types';
 type Props = HTMLAttributes<'a'>;
 
 const { href, class: className, ...props } = Astro.props;
-const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
-const subpath = pathname.match(/[^\/]+/g);
-const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
+// `href` is a section such as /blog/, active on the section and every page in it.
+const isActive = Astro.url.pathname.startsWith(String(href));
 ---
 
 <!-- Styled by the parent (Header.astro). -->

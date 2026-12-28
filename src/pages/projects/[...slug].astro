@@ -12,8 +12,11 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<'projects'>;
 
 const project = Astro.props;
-const { title, description, pubDate, updatedDate, heroImage, heroAlt, stack, repo, demo } = project.data;
-const { Content } = await render(project);
+const { title, description, pubDate, updatedDate, heroImage, heroAlt, heroCaption, stack, repo, demo } = project.data;
+const { Content, headings } = await render(project);
+// A long page starts with links to its sections, so a visitor sees what is further down.
+const sections = headings.filter((heading) => heading.depth === 2);
+const showSections = sections.length >= 6;
 ---
 
 <BlogPost
@@ -23,17 +26,67 @@ const { Content } = await render(project);
 	updatedDate={updatedDate}
 	heroImage={heroImage}
 	heroAlt={heroAlt}
+	heroCaption={heroCaption}
 	heroFramed
 	tags={stack}
+	listLink={{ href: '/projects/', text: 'All projects' }}
 >
 	{
 		(repo || demo) && (
-			<p class="links">
-				{repo && <a href={repo}>Code</a>}
-				{repo && demo && ' · '}
-				{demo && <a href={demo}>Demo</a>}
+			<p class="links" slot="actions">
+				{demo && (
+					<a class="tap" href={demo}>
+						Demo
+					</a>
+				)}
+				{repo && (
+					<a class="tap" href={repo}>
+						Code
+					</a>
+				)}
 			</p>
+		)
+	}
+	{
+		showSections && (
+			<nav class="sections" aria-label="On this page">
+				<p>On this page</p>
+				<ul>
+					{sections.map(({ slug, text }) => (
+						<li>
+							<a class="tap" href={`#${slug}`}>
+								{text}
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
 		)
 	}
 	<Content />
 </BlogPost>
+<style>
+	.links {
+		display: flex;
+		gap: 1.25em;
+		margin: 0.75em 0 0;
+	}
+	.sections {
+		margin-bottom: 2em;
+		padding-bottom: 1.25em;
+		border-bottom: 1px solid var(--border);
+		font-size: 0.95em;
+	}
+	.sections p {
+		margin: 0 0 0.4em;
+		color: var(--muted);
+	}
+	.sections ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5em 1.25em;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+</style>

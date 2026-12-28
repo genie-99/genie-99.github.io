@@ -4,6 +4,7 @@ import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
+import NestedEntry from '../../components/NestedEntry.astro';
 import TagList from '../../components/TagList.astro';
 import { byNewest } from '../../utils';
 
@@ -21,6 +22,32 @@ const tils = await Promise.all(
 	<head>
 		<BaseHead title="Today I learned" description="Short notes on things I learned, a few times a week." />
 		<style>
+			.all-titles {
+				margin-bottom: 2em;
+				padding-bottom: 0.5em;
+				border-bottom: 1px solid var(--border);
+			}
+			.all-titles summary {
+				padding: 0.6em 0;
+				color: var(--muted);
+				cursor: var(--cursor-pointer);
+			}
+			.all-titles summary:hover {
+				color: var(--accent);
+			}
+			.all-titles ul {
+				margin: 0 0 0.75em;
+				padding: 0;
+				list-style: none;
+			}
+			.all-titles a {
+				display: block;
+				padding: 0.45em 0;
+				text-decoration-color: transparent;
+			}
+			.all-titles a:hover {
+				text-decoration-color: var(--accent);
+			}
 			article {
 				padding: 2.5em 0;
 				border-bottom: 1px solid var(--border);
@@ -33,11 +60,14 @@ const tils = await Promise.all(
 				font-size: 1.4em;
 			}
 			article h2 a {
-				text-decoration: none;
+				text-decoration-color: transparent;
+			}
+			article h2 a:hover {
+				text-decoration-color: var(--accent);
 			}
 			/* Headings inside a TIL ("Questions I still have") stay smaller than its title,
 			   so they don't read as the start of the next TIL. */
-			.body :global(:is(h2, h3, h4)) {
+			.body :global(:is(h3, h4, h5, h6)) {
 				margin: 1.4em 0 0.4em;
 				font-size: 1em;
 				color: var(--muted);
@@ -49,9 +79,23 @@ const tils = await Promise.all(
 	</head>
 	<body>
 		<Header />
-		<main>
+		<main id="main">
 			<h1>Today I learned</h1>
 			{tils.length === 0 && <p class="empty">Nothing here yet.</p>}
+			{
+				tils.length > 5 && (
+					<details class="all-titles">
+						<summary>All {tils.length} titles</summary>
+						<ul>
+							{tils.map(({ til }) => (
+								<li>
+									<a href={`/til/${til.id}/`}>{til.data.title}</a>
+								</li>
+							))}
+						</ul>
+					</details>
+				)
+			}
 			{
 				tils.map(({ til, Content }) => (
 					<article>
@@ -62,7 +106,9 @@ const tils = await Promise.all(
 							<a href={`/til/${til.id}/`}>{til.data.title}</a>
 						</h2>
 						<div class="body">
-							<Content />
+							<NestedEntry>
+								<Content />
+							</NestedEntry>
 						</div>
 						<TagList tags={til.data.tags} />
 					</article>

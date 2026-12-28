@@ -16,7 +16,7 @@ const posts = (await getCollection('blog')).sort(byNewest);
 	</head>
 	<body>
 		<Header />
-		<main>
+		<main id="main">
 			<h1>Blog</h1>
 			<EntryList
 				entries={posts.map((post) => ({

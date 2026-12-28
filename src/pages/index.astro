@@ -1,14 +1,23 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
-import EntryList from '../components/EntryList.astro';
+import CompactList from '../components/CompactList.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import { byNewest, readingTime } from '../utils';
+import { byFeatured, byNewest, readingTime } from '../utils';
 
+// The first project is shown large, the next two as short rows.
+const [mainProject, ...otherProjects] = (await getCollection('projects')).sort(byFeatured).slice(0, 3);
 const posts = (await getCollection('blog')).sort(byNewest).slice(0, 3);
-const tils = (await getCollection('til')).sort(byNewest).slice(0, 5);
+// Splits "see [this](/url/) now" into text and links.
+const withLinks = (line: string) =>
+	line.split(/(\[[^\]]+\]\([^)]+\))/).map((part) => {
+		const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+		return link ? { text: link[1], href: link[2] } : { text: part };
+	});
+const tils = (await getCollection('til')).sort(byNewest).slice(0, 3);
 ---
 
 <!doctype html>
@@ -17,13 +26,13 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 5);
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 		<style>
 			.intro {
-				margin-bottom: 3.5em;
+				margin-bottom: 3em;
 			}
 			.intro h1 span {
 				color: var(--accent);
 			}
 			.intro p {
-				margin: 0 0 0.35em;
+				margin: 0 0 0.8em;
 				font-size: 1.05em;
 			}
 			.intro .links {
@@ -33,51 +42,166 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 5);
 				font-size: 0.95em;
 			}
 			section + section {
-				margin-top: 3em;
+				margin-top: 3.75em;
+			}
+			.contact {
+				margin: 3em 0 0;
 			}
 			.section-head {
 				display: flex;
 				align-items: baseline;
 				justify-content: space-between;
-				margin-bottom: 0.5em;
+				margin-bottom: 0.6em;
 			}
 			.section-head h2 {
 				margin: 0;
-				font-size: 1.3em;
+				font-size: 1.55em;
 			}
 			.section-head a {
 				font-size: 0.85em;
 				color: var(--muted);
 			}
+			.main-project {
+				padding: 0.6em 0 1.5em;
+				border-bottom: 1px solid var(--border);
+			}
+			.shot {
+				display: block;
+				margin: 0.75em 0 0.9em;
+			}
+			.shot img {
+				display: block;
+				width: 100%;
+				border: 1px solid var(--border);
+				transition: opacity 0.15s ease;
+			}
+			.shot:hover img {
+				opacity: 0.85;
+			}
+			.main-project h3 {
+				margin: 0;
+				font-size: 1.3em;
+			}
+			.main-project h3 a {
+				text-decoration-color: transparent;
+			}
+			.main-project h3 a:hover {
+				text-decoration-color: var(--accent);
+			}
+			.main-project p {
+				margin: 0.4em 0 0;
+			}
+			.main-project .caption {
+				margin: -0.4em 0 0.9em;
+				font-size: 0.8em;
+				line-height: 1.5;
+				color: var(--muted);
+			}
+			.main-project .project-links {
+				display: flex;
+				gap: 1.25em;
+				margin-top: 0.7em;
+				font-size: 0.95em;
+			}
 		</style>
 	</head>
 	<body>
 		<Header />
-		<main>
+		<main id="main">
 			<section class="intro">
 				<h1>Hi, I'm <span>{AUTHOR.name}</span>.</h1>
-				{AUTHOR.intro.map((line) => <p>{line}</p>)}
+				{
+					AUTHOR.intro.map((line) => (
+						<p>{withLinks(line).map(({ text, href }) => (href ? <a href={href}>{text}</a> : text))}</p>
+					))
+				}
 				<p class="links">
-					<a href={AUTHOR.github} target="_blank" rel="noopener">GitHub</a>
-					<a href={`mailto:${AUTHOR.email}`}>Email</a>
-					<a href="/projects/">Projects</a>
-					<a href="/rss.xml">RSS</a>
+					<a class="tap" href={AUTHOR.github}>GitHub</a>
+					<a class="tap" href={`mailto:${AUTHOR.email}`}>Email</a>
 				</p>
 			</section>
+
+			{
+				mainProject && (
+					<section>
+						<div class="section-head">
+							<h2>Projects</h2>
+							<a class="tap" href="/projects/">
+								All projects →
+							</a>
+						</div>
+						<article class="main-project">
+							<h3>
+								<a class="tap" href={`/projects/${mainProject.id}/`}>
+									{mainProject.data.title}
+								</a>
+							</h3>
+							<div class="meta">{mainProject.data.stack.join(' · ')}</div>
+							{mainProject.data.heroImage && (
+								// Same link as the title, so it is hidden from keyboard and screen readers.
+								<a class="shot" href={`/projects/${mainProject.id}/`} tabindex="-1" aria-hidden="true">
+									<Image
+										src={mainProject.data.heroImage}
+										alt=""
+										width={Math.min(1360, mainProject.data.heroImage.width)}
+										widths={[680, 1020, 1360]}
+										sizes="(min-width: 720px) 680px, 100vw"
+										priority
+									/>
+								</a>
+							)}
+							{mainProject.data.heroCaption && <p class="caption">{mainProject.data.heroCaption}</p>}
+							<p>{mainProject.data.description}</p>
+							{mainProject.data.highlight && (
+								<p>
+									{mainProject.data.highlight.text}{' '}
+									<a href={`/projects/${mainProject.id}/#${mainProject.data.highlight.section}`}>
+										See the test results
+									</a>
+								</p>
+							)}
+							<p class="project-links">
+								<a class="tap" href={`/projects/${mainProject.id}/`}>
+									How it was built<span class="sr-only">: {mainProject.data.title}</span>
+								</a>
+								{mainProject.data.demo && (
+									<a class="tap" href={mainProject.data.demo}>
+										Demo<span class="sr-only"> of {mainProject.data.title}</span>
+									</a>
+								)}
+								{mainProject.data.repo && (
+									<a class="tap" href={mainProject.data.repo}>
+										Code<span class="sr-only"> for {mainProject.data.title}</span>
+									</a>
+								)}
+							</p>
+						</article>
+						<CompactList
+							entries={otherProjects.map((project) => ({
+								href: `/projects/${project.id}/`,
+								title: project.data.title,
+								details: project.data.stack,
+								description: project.data.description,
+								image: project.data.heroImage,
+							}))}
+							imagePosition="bottom"
+						/>
+					</section>
+				)
+			}
 
 			<section>
 				<div class="section-head">
 					<h2>Latest posts</h2>
-					<a href="/blog/">All posts →</a>
+					<a class="tap" href="/blog/">All posts →</a>
 				</div>
-				<EntryList
+				<CompactList
 					entries={posts.map((post) => ({
 						href: `/blog/${post.id}/`,
 						title: post.data.title,
 						date: post.data.pubDate,
-						readingTime: readingTime(post.body),
+						details: [readingTime(post.body), ...post.data.tags],
 						description: post.data.description,
-						tags: post.data.tags,
 						image: post.data.heroImage,
 					}))}
 				/>
@@ -86,17 +210,20 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 5);
 			<section>
 				<div class="section-head">
 					<h2>Today I learned</h2>
-					<a href="/til/">All TILs →</a>
+					<a class="tap" href="/til/">All TILs →</a>
 				</div>
-				<EntryList
+				<CompactList
+					oneLine
 					entries={tils.map((til) => ({
 						href: `/til/${til.id}/`,
 						title: til.data.title,
 						date: til.data.pubDate,
-						tags: til.data.tags,
 					}))}
 				/>
 			</section>
+			<p class="contact">
+				Hiring, or curious about a project? <a href={`mailto:${AUTHOR.email}`}>Email me</a>.
+			</p>
 		</main>
 		<Footer />
 	</body>

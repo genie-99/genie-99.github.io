@@ -1,8 +1,10 @@
 // @ts-check
 
+import { satteri } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import { responsiveImages, scrollableTables } from './src/markdown/plugins.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -39,9 +41,11 @@ export default defineConfig({
 		},
 	],
 	markdown: {
+		processor: satteri({ hastPlugins: [scrollableTables, responsiveImages] }),
 		shikiConfig: {
 			// Light and dark code themes; global.css picks one with light-dark().
-			themes: { light: 'github-light', dark: 'github-dark' },
+			// The "-default" versions pass WCAG AA (4.5:1); plain github-light and github-dark don't.
+			themes: { light: 'github-light-default', dark: 'github-dark-default' },
 			defaultColor: false,
 			wrap: true,
 		},

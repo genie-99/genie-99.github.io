@@ -16,6 +16,6 @@ const post = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BlogPost {...post.data} readingTime={readingTime(post.body)}>
+<BlogPost {...post.data} readingTime={readingTime(post.body)} listLink={{ href: '/blog/', text: 'All posts' }}>
 	<Content />
 </BlogPost>

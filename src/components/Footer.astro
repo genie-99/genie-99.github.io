@@ -6,9 +6,9 @@ const today = new Date();
 
 <footer>
 	<span>&copy; {`${today.getFullYear()} ${AUTHOR.name}`}</span>
-	<a href={AUTHOR.github} target="_blank" rel="noopener">GitHub</a>
-	<a href={`mailto:${AUTHOR.email}`}>Email</a>
-	<a href="/rss.xml">RSS</a>
+	<a class="tap" href={AUTHOR.github}>GitHub</a>
+	<a class="tap" href={`mailto:${AUTHOR.email}`}>Email</a>
+	<a class="tap" href="/rss.xml">RSS</a>
 </footer>
 <style>
 	footer {
