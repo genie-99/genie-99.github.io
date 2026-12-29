@@ -192,4 +192,4 @@ I would also test on real devices earlier. All these numbers come from Chrome on
 - Do recruiters now open the Kift page more often than before?
 - How close is a simulated slow phone to a real one?
 
-If you have a site of your own, try asking one question first: what will a visitor remember after ten seconds? My answer was a snowy street.
+If you have a site of your own, ask one question first: what will a visitor remember? On my old home page, it was probably a photo of a snowy street, not my projects.
