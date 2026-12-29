@@ -129,6 +129,9 @@ Neutral pages with one sky hue. Each token is a CSS variable in `src/styles/glob
 **The Frame Is Not Text Rule.** `--frame` is too light for text or underlines. Use `--accent` for text and
 `--link-line` for underlines.
 
+**The Sky Field Rule.** On the sky field, `--muted` becomes `--text` and `--link-line` becomes `--accent`, because the
+usual values are too weak there.
+
 **The Token Rule.** Components use the variables, never raw hex. Accent text keeps 4.5:1 contrast in both themes.
 
 ## Typography
@@ -137,16 +140,26 @@ Neutral pages with one sky hue. Each token is a CSS variable in `src/styles/glob
 **Body Font:** Inter (sans-serif)
 **Code Font:** Fira Code (monospace)
 
-All three are self-hosted at build time. Sizes are relative to the body size: 18px, or 17px at 720px and below.
+All three are self-hosted at build time. Sizes are relative to the body size: 18px, or 17px at 720px and below, set in
+`rem` so they follow the text size a visitor picked in the browser.
 
 ### Hierarchy
 
 - **Display** (600, 2.6em, 1.2): the one `h1` on each page. 2.1em at 720px and below.
-- **Headline** (600, 1.6em, 1.2): `h2` in an entry. Section headings on the home page use 1.55em.
-- **Title** (600, 1.3em, 1.3): `h3`, and entry titles in lists. Small rows on the home page use 1.1em.
+  The home title is larger: 3.6em, or 2.8em on phones, with -0.02em letter spacing.
+- **Headline** (600, 1.6em, 1.2): `h2` in an entry, and section headings on the home page.
+- **Title** (600, 1.3em, 1.3): `h3`, and entry titles in lists. `h4` and small rows use 1.1em.
 - **Body** (400, 18px, 1.7): text in the 680px column.
-- **Meta** (400, 0.8em): dates and reading time, in the muted color with equal-width digits.
+- **Small** (400, 0.9em): descriptions in lists, menus, link rows, and tables (line height 1.55).
+- **Meta** (400, 0.8em): dates, reading time, captions, and tags. Dates are in the muted color with equal-width digits.
 - **Code** (400, 0.85em, 1.6): code, logs, and text diagrams only.
+
+**The Role Rule.** Each size is a `--type-*` variable in `global.css`. Use a role, never a new number.
+
+**The Curly Rule.** Quotes and apostrophes are curly everywhere. Markdown does it for posts; `curly()` in
+`src/utils.ts` does it for titles, descriptions, and the intro.
+
+Italics use the real Inter italic, for captions and foreign words.
 
 Headings use `text-wrap: balance`; paragraphs and list items use `text-wrap: pretty`.
 
@@ -156,9 +169,14 @@ Headings use `text-wrap: balance`; paragraphs and list items use `text-wrap: pre
 - **Wider than the column:** framed project screenshots (up to 880px, the same as the header content) and
   blog cover photos (edge to edge inside the frame).
 - **Breakpoint:** one, at 720px.
+- **Sky field:** on the home page only, the frame opens into a full-width sky field behind the header and the intro.
+  The avatar, cut out of its circle, stands on the field's lower edge. The intro is as wide as the header (880px).
 - **Rhythm:** home sections are 3.75em apart. Rows inside a section are tight and separated by a 1px line.
 - **Wide content:** tables and code on phones scroll sideways by themselves. The page never does.
 - **Home order:** intro, projects (the first one large), latest posts, TILs.
+
+- **Long words:** they break inside the column instead of widening the page, except in tables, which scroll.
+- **Print and high contrast:** paper always gets the light theme without the frame; both drop the sky field.
 
 ## Elevation & Depth
 

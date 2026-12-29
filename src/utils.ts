@@ -10,6 +10,15 @@ export const byFeatured = (
 	b: { data: { featured: boolean; pubDate: Date } },
 ) => Number(b.data.featured) - Number(a.data.featured) || byNewest(a, b);
 
+// Curly quotes and apostrophes, like the ones Markdown makes in the text of posts.
+// For titles, descriptions, and the intro, which don't go through Markdown.
+export const curly = (text: string) =>
+	text
+		.replace(/(^|[\s(\[])"/g, '$1“')
+		.replace(/"/g, '”')
+		.replace(/(^|[\s(\[“])'(?!\d)/g, '$1‘')
+		.replace(/'/g, '’');
+
 // Rough reading time from the raw Markdown body, at about 200 words a minute.
 export function readingTime(body: string | undefined): string {
 	const words = (body ?? '')

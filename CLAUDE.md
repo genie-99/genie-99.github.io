@@ -86,6 +86,7 @@ project to add new progress; it continues from the commit named in the page's "P
   without spaces). Publish copies them to `src/assets/<collection>/<slug>/`; Astro builds them as WebP.
 - Blog cover photo: `heroImage: ../images/<file>` in a draft's frontmatter (publish copies it too), with
   optional `heroAlt` and a credit line (`heroCredit`, `heroCreditUrl`, `heroSource`, `heroSourceUrl`).
+  Served as AVIF (WebP for older browsers).
   Shown full-bleed under the title (like no.lol), large in `/blog/`, and as a small thumbnail on the home page.
 - Project screenshot: the same `heroImage` and `heroAlt` in a project draft. Shown framed (border, up to 880px)
   under the title, on the card in `/projects/`, and on the home page.
@@ -119,18 +120,23 @@ Clean, with one soft pastel accent ("sky", taken from the avatar background).
   Use the tokens (`--accent`, `--frame`, `--accent-soft`, `--muted`, ...),
   never raw hex in components. Accent pairs pass WCAG AA (4.5:1); keep it that way.
 - The pastel frame around the viewport is `body::before`.
-- Fonts (self-hosted at build via `fonts` in `astro.config.mjs`): Fraunces for headings
-  (`--font-serif`), Inter for body (`--font-sans`), Fira Code for code (`--font-mono`).
+- Fonts (downloaded at build and self-hosted via `fonts` in `astro.config.mjs`): Fraunces for headings
+  (`--font-serif`), Inter (with italics) for body (`--font-sans`), Fira Code for code (`--font-mono`).
+- Text sizes are roles in `global.css` (`--type-h2`, `--type-small`, `--type-meta`, ...), not new numbers. Titles and
+  descriptions from frontmatter go through `curly()` (`src/utils.ts`) for curly quotes.
 - Code blocks: Shiki dual themes (`github-light-default` / `github-dark-default`, which pass AA), switched in `global.css`.
 - Link underlines use `--link-line` (3:1 or more), not `--frame`, which is too light for them.
 - Keyboard: one `:focus-visible` ring for the whole site (`global.css`), and a "Skip to content" link in
   `Header.astro` that jumps to `<main id="main">`, so every page needs that id.
 - Short standalone links get the `tap` class: a 44px tap area that doesn't move the layout.
-- Avatar: `src/assets/avatar.png` (header). Favicons in `public/` (`favicon.ico`,
+- Avatar: `src/assets/avatar.png` (header). `avatar-cutout.png` is the same drawing without its
+  background, for the sky field at the top of the home page (`index.astro`). Favicons in `public/` (`favicon.ico`,
   `icon-192.png`, `apple-touch-icon.png`) were cropped from the same illustration.
 - Cursors: `public/cursors/arrow.svg` (default), `pointer.svg` (links, buttons) and `text.svg` (text blocks),
   drawn for this site in the sky color. Set through `--cursor-default` / `--cursor-pointer` / `--cursor-text`
   in `global.css`; use the variable (not `cursor: pointer`) in components.
+- `global.css` also holds the print styles and a light-theme fallback for browsers without `light-dark()`:
+  when you change a light color token, change it in the fallback too.
 - Preview dark mode in dev with `?scheme=dark`.
 
 ## Fixed (ask before changing)

@@ -4,6 +4,7 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import FormattedDate from './FormattedDate.astro';
+import { curly } from '../utils';
 
 interface Props {
 	entries: {
@@ -31,7 +32,7 @@ const { entries, oneLine = false, imagePosition = 'center' } = Astro.props;
 				<div class="text">
 					<h3>
 						<a class:list={{ tap: !oneLine }} href={href}>
-							{title}
+							{curly(title)}
 						</a>
 					</h3>
 					{(date || details.length > 0) && (
@@ -41,7 +42,7 @@ const { entries, oneLine = false, imagePosition = 'center' } = Astro.props;
 							{details.join(' · ')}
 						</div>
 					)}
-					{description && <p>{description}</p>}
+					{description && <p>{curly(description)}</p>}
 				</div>
 				{image && (
 					// Same link as the title, so it is hidden from keyboard and screen readers.
@@ -73,7 +74,7 @@ const { entries, oneLine = false, imagePosition = 'center' } = Astro.props;
 	}
 	h3 {
 		margin: 0;
-		font-size: 1.1em;
+		font-size: var(--type-h4);
 		line-height: 1.35;
 	}
 	h3 a {
@@ -87,7 +88,7 @@ const { entries, oneLine = false, imagePosition = 'center' } = Astro.props;
 	}
 	p {
 		margin: 0.35em 0 0;
-		font-size: 0.9em;
+		font-size: var(--type-small);
 		line-height: 1.6;
 	}
 	.thumb {

@@ -1,12 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import avatar from '../assets/avatar-cutout.png';
 import BaseHead from '../components/BaseHead.astro';
 import CompactList from '../components/CompactList.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import { byFeatured, byNewest, readingTime } from '../utils';
+import { byFeatured, byNewest, curly, readingTime } from '../utils';
 
 // The first project is shown large, the next two as short rows.
 const [mainProject, ...otherProjects] = (await getCollection('projects')).sort(byFeatured).slice(0, 3);
@@ -25,21 +26,87 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 3);
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 		<style>
+			/* The viewport frame opens into a sky field behind the header and the intro.
+			   The border image paints past the box: up behind the header and out to both sides. */
 			.intro {
-				margin-bottom: 3em;
+				display: grid;
+				grid-template-columns: 1fr auto;
+				column-gap: 2em;
+				border-image: conic-gradient(var(--frame) 0 0) fill 0 / 0 / 20em 100vw 0;
+			}
+			/* Stronger text and underlines, for contrast on the sky. */
+			.intro,
+			:global(body > header) {
+				--muted: var(--text);
+				--link-line: var(--accent);
+			}
+			.intro h1 {
+				font-size: 3.6em;
+				line-height: 1.05;
+				letter-spacing: -0.02em;
+				margin-bottom: 0.45em;
 			}
 			.intro h1 span {
 				color: var(--accent);
 			}
 			.intro p {
 				margin: 0 0 0.8em;
-				font-size: 1.05em;
 			}
 			.intro .links {
 				display: flex;
 				gap: 1.25em;
-				margin-top: 1em;
-				font-size: 0.95em;
+				margin: 1em 0 2.5em;
+				font-size: var(--type-small);
+			}
+			/* Stands on the lower edge of the field. */
+			.portrait {
+				align-self: end;
+				display: block;
+				width: 370px;
+				max-width: none;
+				/* The drawing has empty space at its sides. */
+				margin-inline: -1em -1.5em;
+				border-radius: 0;
+			}
+			@media (min-width: 960px) {
+				/* As wide as the header content. */
+				.intro {
+					margin-inline: calc((var(--content) - 880px) / 2);
+				}
+			}
+			@media (max-width: 959px) {
+				.portrait {
+					width: 220px;
+				}
+			}
+			@media (max-width: 720px) {
+				.intro {
+					column-gap: 1em;
+				}
+				.intro h1 {
+					font-size: 2.8em;
+				}
+				/* The text takes the full width; the portrait shares the last row with the links. */
+				.words {
+					display: contents;
+				}
+				.words > :not(.links) {
+					grid-column: 1 / -1;
+				}
+				.intro .links {
+					align-self: end;
+				}
+				.portrait {
+					width: 170px;
+					margin-inline: -0.75em;
+				}
+			}
+			/* High contrast modes and paper: plain background, no sky field. */
+			@media (forced-colors: active), print {
+				.intro {
+					/* Not "border-image: none": the CSS minifier empties it. */
+					border-image-source: none;
+				}
 			}
 			section + section {
 				margin-top: 3.75em;
@@ -55,10 +122,10 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 3);
 			}
 			.section-head h2 {
 				margin: 0;
-				font-size: 1.55em;
+				font-size: var(--type-h2);
 			}
 			.section-head a {
-				font-size: 0.85em;
+				font-size: var(--type-small);
 				color: var(--muted);
 			}
 			.main-project {
@@ -80,7 +147,7 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 3);
 			}
 			.main-project h3 {
 				margin: 0;
-				font-size: 1.3em;
+				font-size: var(--type-h3);
 			}
 			.main-project h3 a {
 				text-decoration-color: transparent;
@@ -93,7 +160,7 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 3);
 			}
 			.main-project .caption {
 				margin: -0.4em 0 0.9em;
-				font-size: 0.8em;
+				font-size: var(--type-meta);
 				line-height: 1.5;
 				color: var(--muted);
 			}
@@ -101,7 +168,7 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 3);
 				display: flex;
 				gap: 1.25em;
 				margin-top: 0.7em;
-				font-size: 0.95em;
+				font-size: var(--type-small);
 			}
 		</style>
 	</head>
@@ -109,16 +176,27 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 3);
 		<Header />
 		<main id="main">
 			<section class="intro">
-				<h1>Hi, I'm <span>{AUTHOR.name}</span>.</h1>
-				{
-					AUTHOR.intro.map((line) => (
-						<p>{withLinks(line).map(({ text, href }) => (href ? <a href={href}>{text}</a> : text))}</p>
-					))
-				}
-				<p class="links">
-					<a class="tap" href={AUTHOR.github}>GitHub</a>
-					<a class="tap" href={`mailto:${AUTHOR.email}`}>Email</a>
-				</p>
+				<div class="words">
+					<h1>Hi, I’m <span>{AUTHOR.name}</span>.</h1>
+					{
+						AUTHOR.intro.map((line) => (
+							<p>{withLinks(curly(line)).map(({ text, href }) => (href ? <a href={href}>{text}</a> : text))}</p>
+						))
+					}
+					<p class="links">
+						<a class="tap" href={AUTHOR.github}>GitHub</a>
+						<a class="tap" href={`mailto:${AUTHOR.email}`}>Email</a>
+					</p>
+				</div>
+				<Image
+					class="portrait"
+					src={avatar}
+					alt={`Illustration of ${AUTHOR.name}, laughing, in half-rim glasses`}
+					width={370}
+					widths={[220, 370, 512]}
+					sizes="(min-width: 960px) 370px, (min-width: 721px) 220px, 170px"
+					loading="eager"
+				/>
 			</section>
 
 			{
@@ -133,7 +211,7 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 3);
 						<article class="main-project">
 							<h3>
 								<a class="tap" href={`/projects/${mainProject.id}/`}>
-									{mainProject.data.title}
+									{curly(mainProject.data.title)}
 								</a>
 							</h3>
 							<div class="meta">{mainProject.data.stack.join(' · ')}</div>
@@ -150,11 +228,11 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 3);
 									/>
 								</a>
 							)}
-							{mainProject.data.heroCaption && <p class="caption">{mainProject.data.heroCaption}</p>}
-							<p>{mainProject.data.description}</p>
+							{mainProject.data.heroCaption && <p class="caption">{curly(mainProject.data.heroCaption)}</p>}
+							<p>{curly(mainProject.data.description)}</p>
 							{mainProject.data.highlight && (
 								<p>
-									{mainProject.data.highlight.text}{' '}
+									{curly(mainProject.data.highlight.text)}{' '}
 									<a href={`/projects/${mainProject.id}/#${mainProject.data.highlight.section}`}>
 										See the test results
 									</a>
@@ -190,37 +268,45 @@ const tils = (await getCollection('til')).sort(byNewest).slice(0, 3);
 				)
 			}
 
-			<section>
-				<div class="section-head">
-					<h2>Latest posts</h2>
-					<a class="tap" href="/blog/">All posts →</a>
-				</div>
-				<CompactList
-					entries={posts.map((post) => ({
-						href: `/blog/${post.id}/`,
-						title: post.data.title,
-						date: post.data.pubDate,
-						details: [readingTime(post.body), ...post.data.tags],
-						description: post.data.description,
-						image: post.data.heroImage,
-					}))}
-				/>
-			</section>
+			{
+				posts.length > 0 && (
+					<section>
+						<div class="section-head">
+							<h2>Latest posts</h2>
+							<a class="tap" href="/blog/">All posts →</a>
+						</div>
+						<CompactList
+							entries={posts.map((post) => ({
+								href: `/blog/${post.id}/`,
+								title: post.data.title,
+								date: post.data.pubDate,
+								details: [readingTime(post.body), ...post.data.tags],
+								description: post.data.description,
+								image: post.data.heroImage,
+							}))}
+						/>
+					</section>
+				)
+			}
 
-			<section>
-				<div class="section-head">
-					<h2>Today I learned</h2>
-					<a class="tap" href="/til/">All TILs →</a>
-				</div>
-				<CompactList
-					oneLine
-					entries={tils.map((til) => ({
-						href: `/til/${til.id}/`,
-						title: til.data.title,
-						date: til.data.pubDate,
-					}))}
-				/>
-			</section>
+			{
+				tils.length > 0 && (
+					<section>
+						<div class="section-head">
+							<h2>Today I learned</h2>
+							<a class="tap" href="/til/">All TILs →</a>
+						</div>
+						<CompactList
+							oneLine
+							entries={tils.map((til) => ({
+								href: `/til/${til.id}/`,
+								title: til.data.title,
+								date: til.data.pubDate,
+							}))}
+						/>
+					</section>
+				)
+			}
 			<p class="contact">
 				Hiring, or curious about a project? <a href={`mailto:${AUTHOR.email}`}>Email me</a>.
 			</p>

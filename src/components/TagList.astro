@@ -26,10 +26,16 @@ const { tags = [] } = Astro.props;
 	}
 	.tags li {
 		padding: 0.15em 0.65em;
-		font-size: 0.72em;
+		font-size: var(--type-meta);
 		line-height: 1.5;
 		border-radius: 999px;
 		background: var(--accent-soft);
 		color: var(--accent);
+	}
+	/* High contrast modes drop the background, so the pill gets an outline. */
+	@media (forced-colors: active) {
+		.tags li {
+			border: 1px solid;
+		}
 	}
 </style>

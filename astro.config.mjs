@@ -16,7 +16,11 @@ export default defineConfig({
 			// Headings
 			name: 'Fraunces',
 			cssVariable: '--font-serif',
-			provider: fontProviders.fontsource(),
+			// From Google (downloaded at build, still self-hosted): Fontsource's file also carries two
+			// axes this site doesn't use, and is 50 KB bigger. opsz adapts the shapes to the text size.
+			provider: fontProviders.google(),
+			options: { experimental: { variableAxis: { opsz: [['9', '144']] } } },
+			subsets: ['latin'],
 			weights: ['400 700'],
 			styles: ['normal'],
 			fallbacks: ['Georgia', 'serif'],
@@ -27,7 +31,8 @@ export default defineConfig({
 			cssVariable: '--font-sans',
 			provider: fontProviders.fontsource(),
 			weights: ['400 700'],
-			styles: ['normal'],
+			// Italics download only on pages that use them.
+			styles: ['normal', 'italic'],
 			fallbacks: ['sans-serif'],
 		},
 		{

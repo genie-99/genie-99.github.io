@@ -5,7 +5,7 @@ import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import TagList from '../../components/TagList.astro';
-import { byFeatured } from '../../utils';
+import { byFeatured, curly } from '../../utils';
 
 const projects = (await getCollection('projects')).sort(byFeatured);
 ---
@@ -34,7 +34,7 @@ const projects = (await getCollection('projects')).sort(byFeatured);
 			}
 			.card h2 {
 				margin: 0 0 0.3em;
-				font-size: 1.3em;
+				font-size: var(--type-h3);
 			}
 			.card h2 a {
 				text-decoration-color: transparent;
@@ -67,7 +67,7 @@ const projects = (await getCollection('projects')).sort(byFeatured);
 				display: flex;
 				gap: 1.25em;
 				margin-top: 0.9em;
-				font-size: 0.95em;
+				font-size: var(--type-small);
 			}
 		</style>
 	</head>
@@ -81,7 +81,7 @@ const projects = (await getCollection('projects')).sort(byFeatured);
 					projects.map((project) => (
 						<li class="card">
 							<h2>
-								<a href={`/projects/${project.id}/`}>{project.data.title}</a>
+								<a href={`/projects/${project.id}/`}>{curly(project.data.title)}</a>
 							</h2>
 							{project.data.heroImage && (
 								// Same link as the title, so it is hidden from keyboard and screen readers.
@@ -95,7 +95,7 @@ const projects = (await getCollection('projects')).sort(byFeatured);
 									/>
 								</a>
 							)}
-							<p>{project.data.description}</p>
+							<p>{curly(project.data.description)}</p>
 							<TagList tags={project.data.stack} />
 							<div class="links">
 								<a class="tap" href={`/projects/${project.id}/`}>

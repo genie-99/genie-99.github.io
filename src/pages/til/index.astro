@@ -6,7 +6,7 @@ import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
 import NestedEntry from '../../components/NestedEntry.astro';
 import TagList from '../../components/TagList.astro';
-import { byNewest } from '../../utils';
+import { byNewest, curly } from '../../utils';
 
 // TILs are short, so the list shows each one in full.
 const tils = await Promise.all(
@@ -57,7 +57,7 @@ const tils = await Promise.all(
 			}
 			article h2 {
 				margin: 0.15em 0 0.5em;
-				font-size: 1.4em;
+				font-size: var(--type-h3);
 			}
 			article h2 a {
 				text-decoration-color: transparent;
@@ -89,7 +89,7 @@ const tils = await Promise.all(
 						<ul>
 							{tils.map(({ til }) => (
 								<li>
-									<a href={`/til/${til.id}/`}>{til.data.title}</a>
+									<a href={`/til/${til.id}/`}>{curly(til.data.title)}</a>
 								</li>
 							))}
 						</ul>
@@ -103,7 +103,7 @@ const tils = await Promise.all(
 							<FormattedDate date={til.data.pubDate} />
 						</div>
 						<h2>
-							<a href={`/til/${til.id}/`}>{til.data.title}</a>
+							<a href={`/til/${til.id}/`}>{curly(til.data.title)}</a>
 						</h2>
 						<div class="body">
 							<NestedEntry>
