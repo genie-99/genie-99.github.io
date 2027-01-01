@@ -8,6 +8,12 @@ A bit mask is a value that chooses which bits to work on. The bits I want are 1 
 
 It matters in embedded C because one register often holds the state of many pins. A **pin** is one electrical contact on a microcontroller (MCU), and a **port** is a group of pins. In a port's input or output register, one bit usually stands for one pin. With a mask, I can read or change one pin and leave the others alone.
 
+## Why I need to work with bits
+
+- **Each bit can have its own job.** One register can control an LED with bit 0 and a motor signal with bit 2. If I write `0` to the whole register to turn off the LED, the motor signal changes too.
+- **C usually can't write one bit alone.** Each memory address points to a byte, not a bit. So the program reads the whole value, changes one bit with a mask, and writes the whole value back. This is called **read-modify-write**, and `a |= (1 << 2);` does it in one line.
+- **Datasheets describe hardware bit by bit.** They say which bit turns a feature on, and I have to turn that into code.
+
 ## Reading one bit
 
 ```c
