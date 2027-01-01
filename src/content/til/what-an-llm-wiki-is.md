@@ -42,6 +42,8 @@ One system does not have to use one model for everything. Each step needs a diff
 
 To compare models, I can change the model in one step, keep the rest the same, and ask the same questions. Then I can see which step caused a wrong answer.
 
+Each way also needs rules for how the knowledge is split, stored, and updated. I wrote about them in [Seven rules for a knowledge base](/til/seven-rules-for-a-knowledge-base/).
+
 ## What an LLM wiki is
 
 An LLM wiki is a set of linked Markdown pages that an LLM writes and keeps up to date. I choose the sources and ask questions, and the LLM does the summarizing, linking, and updating. Andrej Karpathy described this pattern in a note called [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
