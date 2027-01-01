@@ -56,7 +56,18 @@ Here, `mask` is `(1 << 6)`:
 
 ```c
 c = (0x03 << 3) | a;     // set 2 bits, starting at bit 3
+c = a & ~(0x03 << 3);    // clear the same 2 bits
 c = (a >> 3) & 0x03;     // read the same 2 bits
 ```
+
+To clear bits, I need `&` with the flipped mask. If `a` is `0x39`, the result is `0x21`:
+
+```text
+a                0011 1001
+~(0x03 << 3)     1110 0111   only bits 3 and 4 are 0
+a & ~(0x03 << 3) 0010 0001
+```
+
+With `|` instead of `&`, the result would be `0xFF`, because `|` can only turn bits on.
 
 The same operations work on 8-bit and 32-bit MCUs. Only the size of the register and its type change.
